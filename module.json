@@ -1,8 +1,8 @@
 {
   "id": "outrider-hero-points",
   "title": "Outrider's Hero Points",
-  "description": "Configurable Hero Point enhancements for Pathfinder 2e and Starfinder 2e: reroll bonus (flat, dice, or level-scaled), polished-metal Hero Die, keep-the-better rerolls, and Pass the Torch.",
-  "version": "1.4.4",
+  "description": "Configurable Hero Point enhancements for Pathfinder 2e and Starfinder 2e: reroll bonus (flat, dice, or level-scaled), a themed Hero Die (Dicer or Dice So Nice), keep-the-better rerolls, Pass the Torch, a Hero Point log, a GM refresh and chimes.",
+  "version": "1.5.0",
   "authors": [
     {
       "name": "David Outrider"
@@ -39,6 +39,11 @@
         "id": "lib-wrapper",
         "type": "module",
         "reason": "Cleaner wrapping of the system reroll function (used for level scaling)"
+      },
+      {
+        "id": "dicer",
+        "type": "module",
+        "reason": "Dicer themes for the Hero Die"
       }
     ]
   },
@@ -59,5 +64,18 @@
   "url": "https://github.com/0utrider/outrider-hero-points",
   "manifest": "https://github.com/0utrider/outrider-hero-points/releases/latest/download/module.json",
   "download": "https://github.com/0utrider/outrider-hero-points/releases/latest/download/outrider-hero-points.zip",
-  "socket": true
+  "socket": true,
+  "packs": [
+    {
+      "name": "hero-points-macros",
+      "label": "Macros",
+      "path": "packs/hero-points-macros",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }
+  ]
 }

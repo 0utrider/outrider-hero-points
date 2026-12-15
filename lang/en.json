@@ -17,24 +17,8 @@
           },
           "Scaling": {
             "Name": "Reroll Bonus: Scale by Level",
-            "Hint": "Use level tiers (Edit Tiers) instead of the flat Amount. Default: 1d4 at level 1, 1d6 at 7, 1d8 at 13."
-          },
-          "TiersMenu": {
-            "Name": "Reroll Bonus: Scaling Tiers",
-            "Label": "Edit Tiers",
-            "Hint": "Set the bonus die for each level tier. Tiers can scale down as well as up."
+            "Hint": "Use level tiers instead of the flat Amount. Default: 1d4 at level 1, 1d6 at 7, 1d8 at 13."
           }
-        },
-        "Tiers": {
-          "Title": "Hero Point Scaling Tiers",
-          "Hint": "At the listed level and above, a Hero Point reroll gets that bonus. The highest tier at or below the character's level wins. Characters below the lowest tier get no bonus.",
-          "Level": "Level",
-          "Bonus": "Bonus",
-          "Add": "Add Tier",
-          "Remove": "Remove Tier",
-          "Reset": "Defaults",
-          "Save": "Save",
-          "Empty": "No tiers. Hero Point rerolls get no bonus while Scaling is enabled."
         },
         "LabelDefault": "Hero Point",
         "Badge": "{label} bonus: {bonus}",
@@ -68,7 +52,8 @@
           "Silver": "Chrome Silver",
           "Custom": "Custom"
         },
-        "ColorsetName": "Hero Die: {color}"
+        "ColorsetName": "Hero Die: {color}",
+        "TestNoDice": "Dice So Nice or Dicer is needed to show a test roll."
       },
       "KeepBetter": {
         "Settings": {
@@ -106,7 +91,273 @@
         "NotOwner": "Pass the Torch failed: you don't own {name}.",
         "NotAllied": "Pass the Torch failed: {name} is not an ally.",
         "RecipientFull": "Pass the Torch failed: {name} already has the maximum Hero Points."
+      },
+      "History": {
+        "Settings": {
+          "Enabled": {
+            "Name": "Hero Point Log: Enable",
+            "Hint": "Keep a log of Hero Point rerolls, Pass the Torch and refreshes. Written while a GM is connected."
+          },
+          "Max": {
+            "Name": "Hero Point Log: Entries kept",
+            "Hint": "Oldest entries are dropped past this number."
+          },
+          "Log": {
+            "Name": "Hero Point Log",
+            "Hint": "The log itself."
+          }
+        }
+      },
+      "Content": {
+        "Settings": {
+          "SyncedVersion": {
+            "Name": "Synced version",
+            "Hint": "Module version whose macros were last placed in the world."
+          }
+        }
+      },
+      "DicerThemes": {
+        "Tab": "Hero Points",
+        "NoDicer": "Dicer is not active in this world.",
+        "Settings": {
+          "Enabled": {
+            "Name": "Hero Die Dicer theme: Enable",
+            "Hint": "Enable"
+          },
+          "Theme": {
+            "Name": "Hero Die Dicer theme: Theme",
+            "Hint": "Theme"
+          }
+        },
+        "Tag": "Hero Points"
+      },
+      "Sounds": {
+        "Settings": {
+          "Enabled": {
+            "Name": "Sounds: Enable",
+            "Hint": "Chimes for Hero Point moments."
+          },
+          "Volume": {
+            "Name": "Sounds: Volume",
+            "Hint": "Volume of the chimes."
+          }
+        }
       }
+    },
+    "Window": {
+      "Title": "Outrider's Hero Points",
+      "Menu": {
+        "Name": "Hero Points",
+        "Label": "Open Hero Points Settings",
+        "Hint": "Reroll bonus, Hero Die look, Keep the Better and Pass the Torch."
+      },
+      "Search": "Search settings",
+      "Tab": {
+        "bonus": "Reroll Bonus",
+        "appearance": "Appearance",
+        "keep": "Keep the Better",
+        "torch": "Pass the Torch",
+        "log": "Hero Point Log",
+        "sounds": "Sounds"
+      },
+      "ResetField": "Reset this setting",
+      "ResetAll": "Reset Defaults",
+      "ResetAllHint": "Put every field back to its default. Nothing is stored until you save.",
+      "Save": "Save",
+      "Saved": "Hero Points settings saved.",
+      "Outpost": "Outrider's Outpost",
+      "OutpostHint": "Open the Outrider's Outpost page",
+      "TestRoll": "Test roll",
+      "Tiers": {
+        "Level": "Level",
+        "Bonus": "Bonus",
+        "Add": "Add tier",
+        "Remove": "Remove tier"
+      },
+      "Field": {
+        "rerollBonus": {
+          "enabled": {
+            "Name": "Add a bonus to Hero Point rerolls",
+            "Hint": "When on, rerolling a check with a Hero Point adds a bonus to the new roll's total."
+          },
+          "bonus": {
+            "Name": "Bonus",
+            "Hint": "Flat or dice bonus added to the rerolled d20 total. Ignored while Scale by Level is on. Dice are rolled (and shown in 3D) with the d20."
+          },
+          "label": {
+            "Name": "Label",
+            "Hint": "Flavor text on the bonus in the roll formula and chat badge. Blank means \"Hero Point\"."
+          },
+          "scaling": {
+            "Name": "Scale by level",
+            "Hint": "Use the level tiers below instead of the flat bonus. Default: 1d4 at level 1, 1d6 at 7, 1d8 at 13."
+          },
+          "tiers": {
+            "Name": "Level tiers",
+            "Hint": "At the listed level and above, a reroll gets that bonus. The highest tier at or below the character's level wins. Below the lowest tier there is no bonus."
+          }
+        },
+        "heroDie": {
+          "enabled": {
+            "Name": "Use Dice So Nice",
+            "Hint": "Give the bonus die the look below in Dice So Nice. Only dice bonuses, not flat +1, +2, +3. On by default when Dicer is not enabled in the world; if Dicer is on, it draws the die instead."
+          },
+          "color": {
+            "Name": "Color",
+            "Hint": "Polished Gold, Chrome Silver, or Custom (a plain die with the colors below)."
+          },
+          "customColor": {
+            "Name": "Custom die color",
+            "Hint": "Die color when Color is Custom. Plain finish. Default white."
+          },
+          "customNumberColor": {
+            "Name": "Custom number color",
+            "Hint": "Number color when Color is Custom. Default white."
+          },
+          "customOutlineColor": {
+            "Name": "Custom outline color",
+            "Hint": "Outline around the numbers when Color is Custom. Default black."
+          },
+          "test": {
+            "Name": "Test roll",
+            "Hint": "Rolls your Reroll Bonus die on this screen only, with the look as set below (saved or not), using Dicer or Dice So Nice, whichever is turned on. Nothing is posted or sent. Greyed out when neither is on, or when the bonus has no die (a flat +1, +2, +3)."
+          }
+        },
+        "keepBetter": {
+          "enabled": {
+            "Name": "Keep the better total",
+            "Hint": "Hero Point rerolls keep the higher total (old or new) instead of always taking the new roll. Totals include any bonus."
+          }
+        },
+        "passTheTorch": {
+          "enabled": {
+            "Name": "Pass the Torch",
+            "Hint": "Players can give one of their Hero Points to an allied character. Needs a GM logged in. Macro: game.modules.get(\"outrider-hero-points\").api.passTheTorch()"
+          },
+          "hudButton": {
+            "Name": "Token HUD button",
+            "Hint": "Show a torch button on the Token HUD of characters you own."
+          }
+        },
+        "history": {
+          "enabled": {
+            "Name": "Keep the log",
+            "Hint": "Log Hero Point rerolls, Pass the Torch and refreshes. Everyone can read it; it fills while a GM is connected."
+          },
+          "max": {
+            "Name": "Entries kept",
+            "Hint": "Oldest entries are dropped past this number."
+          },
+          "open": {
+            "Name": "Open the log",
+            "Hint": "The Hero Point Log macro in Outrider's Mods / Hero Points opens the same window."
+          }
+        },
+        "dicerThemes": {
+          "enabled": {
+            "Name": "Use Dicer",
+            "Hint": "Give the bonus die one of the Dicer themes below. On by default when Dicer is enabled in the world."
+          },
+          "theme": {
+            "Name": "Theme",
+            "Hint": "Which Hero Points theme the bonus die wears. To make a look of your own, open the theme browser below, duplicate one of them on the Hero Points tab and edit the copy in Dicer."
+          },
+          "open": {
+            "Name": "Browse the themes",
+            "Hint": "Opens Dicer's theme browser on the Hero Points tab, where you can preview the themes and duplicate one into your own."
+          }
+        },
+        "sounds": {
+          "enabled": {
+            "Name": "Play sounds",
+            "Hint": "A chime when a Hero Point is spent, a fanfare when the reroll lands, a swell when the GM refreshes Hero Points and a soft pair of notes for Pass the Torch. Each player can also turn them down with Foundry's interface volume."
+          },
+          "volume": {
+            "Name": "Volume",
+            "Hint": "How loud the sounds are, before each player's own interface volume."
+          },
+          "preview": {
+            "Name": "Preview",
+            "Hint": "Plays all four, one after another, at the volume above."
+          }
+        }
+      },
+      "OpenLog": "Hero Point log",
+      "OpenLogHint": "Open the Hero Point log",
+      "Open": "Open",
+      "OpenDicer": "Open Dicer themes",
+      "Heading": {
+        "dicer": {
+          "Name": "Dicer",
+          "Hint": "Draws the Hero Die with one of the Hero Points themes in Dicer.",
+          "Missing": "Dicer is not installed, or not enabled in this world. Install it from the Foundry package list and enable it to use these."
+        },
+        "dsn": {
+          "Name": "Dice So Nice",
+          "Hint": "Draws the Hero Die with a polished metal look (or your own colors) in Dice So Nice. Not available while Dicer is enabled.",
+          "Missing": "Dice So Nice is not installed, or not enabled in this world. Install it from the Foundry package list and enable it to use these.",
+          "BlockedByDicer": "DSN cannot be enabled in worlds with Dicer enabled."
+        }
+      },
+      "PlaySounds": "Play the sounds",
+      "StopSounds": "Stop"
+    },
+    "History": {
+      "Title": "Hero Point Log",
+      "Heading": "Hero Point Log",
+      "Count": "{n} entries",
+      "Empty": "Nothing logged yet.",
+      "Filter": {
+        "all": "All",
+        "reroll": "Rerolls",
+        "torch": "Torch",
+        "refresh": "Refresh"
+      },
+      "Reroll": {
+        "Text": "{actor} spent a Hero Point.",
+        "Result": "{old} became {total}.",
+        "Total": "New total {total}."
+      },
+      "Torch": {
+        "Text": "{giver} passed the torch to {recipient}."
+      },
+      "Refresh": {
+        "ResetOne": "Hero Points reset: {count} character set to {to}.",
+        "ResetMany": "Hero Points reset: {count} characters set to {to}.",
+        "AddOne": "Hero Points added: {count} character gained {to}.",
+        "AddMany": "Hero Points added: {count} characters gained {to}.",
+        "MinOne": "Hero Points topped up: {count} character brought up to {to}.",
+        "MinMany": "Hero Points topped up: {count} characters brought up to {to}."
+      },
+      "Clear": "Clear the log",
+      "ClearHint": "Clear the log (GM)",
+      "ClearConfirm": "Delete every entry in the Hero Point log? This cannot be undone."
+    },
+    "Refresh": {
+      "Title": "Hero Point Refresh",
+      "Text": "Choose how many Hero Points, who gets them and how. Only characters allied with the party are changed.",
+      "To": "Hero Points",
+      "Scope": "Who",
+      "Go": "Refresh",
+      "Cancel": "Cancel",
+      "GMOnly": "Only a GM can refresh Hero Points.",
+      "Nothing": "Everyone is already at that number or above.",
+      "PartyOption": "Active party: {name}",
+      "AllOption": "All PCs",
+      "NothingAdd": "Everyone is already at the maximum.",
+      "AnnounceResetOne": "Hero Points reset: {count} character set to {to}.",
+      "AnnounceResetMany": "Hero Points reset: {count} characters set to {to}.",
+      "AnnounceAddOne": "Hero Points added: {count} character gained {to}.",
+      "AnnounceAddMany": "Hero Points added: {count} characters gained {to}.",
+      "Mode": {
+        "min": "Minimum: bring up to this many",
+        "add": "Add this many",
+        "reset": "Reset: set to exactly this many"
+      },
+      "ModeHint": "Minimum leaves anyone already at or above the number alone. Add gives everyone that many more, up to the maximum, for tables that carry Hero Points over. Reset sets everyone to the number, which can lower someone.",
+      "AnnounceMinOne": "Hero Points topped up: {count} character brought up to {to}.",
+      "AnnounceMinMany": "Hero Points topped up: {count} characters brought up to {to}.",
+      "ModeLabel": "How"
     }
   }
 }

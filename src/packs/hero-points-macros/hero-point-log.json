@@ -1,0 +1,15 @@
+{
+  "_id": "ohpMacLog0000001",
+  "name": "Hero Point Log",
+  "type": "script",
+  "img": "modules/outrider-hero-points/assets/outrider-hero-points.webp",
+  "scope": "global",
+  "command": "// Opens the Hero Point log: who spent, passed or refreshed Hero Points.\n// Part of Outrider's Outpost - 0utrider.github.io/outpost\nconst api = game.modules.get(\"outrider-hero-points\")?.api;\nif (api?.openHistory) api.openHistory();\nelse ui.notifications.warn(\"Outrider's Hero Points is not active in this world.\");\n",
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!macros!ohpMacLog0000001"
+}

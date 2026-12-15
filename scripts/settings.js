@@ -3,7 +3,7 @@ import { MODULE_ID, I18N } from "./constants.js";
 /**
  * Feature-scoped settings helper. Keys are namespaced `<featureId>.<key>` and
  * i18n resolves to OHP.Features.<Feature>.Settings.<Key>.{Name,Hint,Label}.
- * Pass `config: false` in data for hidden settings (e.g. data backing a menu).
+ * Settings are hidden from Foundry's list; the settings window shows them all.
  */
 export function featureSettings(featureId, i18nKey) {
   const fullKey = (key) => `${featureId}.${key}`;
@@ -15,7 +15,7 @@ export function featureSettings(featureId, i18nKey) {
         name: `${i18n(key)}.Name`,
         hint: `${i18n(key)}.Hint`,
         scope: "world",
-        config: true,
+        config: false, // every setting is edited in the module's own window (apps/settings-window.js)
         ...data,
       });
     },

@@ -2,28 +2,39 @@
 
 <div align="center">
 
-[![Part of Outrider's Pathfinder Tools](https://img.shields.io/badge/Part%20of-Outrider%27s%20Pathfinder%20Tools-7000d6?style=for-the-badge)](https://github.com/0utrider/pathfinder)
+[![Part of Outrider's Outpost](https://img.shields.io/badge/Part%20of-Outrider%27s%20Outpost-7000d6?style=for-the-badge)](https://0utrider.github.io/outpost/)
 [![Available on Foundry Package Browser](https://img.shields.io/badge/Foundry-Package%20Page-7000d6?style=for-the-badge)](https://foundryvtt.com/packages/outrider-hero-points)
 
 </div>
 
-Hero Point enhancements for **Pathfinder 2e** and **Starfinder 2e** on Foundry VTT (v13 to v14). SF2e shares PF2e's API (`game.pf2e`, `pf2e.*` hooks), so one codebase serves both. Each feature is independently toggled in **Configure Settings → Outrider's Hero Points**.
+Hero Point enhancements for **Pathfinder 2e** and **Starfinder 2e** on Foundry VTT (v13 to v14). SF2e shares PF2e's API (`game.pf2e`, `pf2e.*` hooks), so one codebase serves both. Each feature is independently toggled in the Hero Points settings window.
 
 ## Features
 
-All toggles live in **Configure Settings → Outrider's Hero Points**.
+All settings live in one window: **Configure Settings → Outrider's Hero Points → Open Hero Points Settings** (GM only). It has a tab for each feature, search, a reset on every field and Reset Defaults. Nothing is stored until Save. The Appearance tab has a Test roll button that plays the die on your screen only.
 
 | Feature | Default | What it does |
 |---|---|---|
-| Reroll Bonus | on, `+1d4` | Adds `+1`/`+2`/`+3` or a die (`+1d2`…`+5d2`, `+1d4`…`+3d4`, `+1d6`…`+1d20`) to Hero Point rerolls. |
+| Reroll Bonus | off, `+1d4` when on | Adds `+1`/`+2`/`+3` or a die (`+1d2`…`+5d2`, `+1d4`…`+3d4`, `+1d6`…`+1d20`) to Hero Point rerolls. Off for new installs since 1.5.0; worlds that already used the module keep it on. |
 | Reroll Bonus: Scale by Level | off | Bonus comes from GM-editable level tiers instead (default 1d4 @ 1, 1d6 @ 7, 1d8 @ 13). Tiers can scale down, and `+0` is allowed. |
-| Hero Die | on, gold | Gives the bonus die a polished-metal Dice So Nice look: gold with white numbers, chrome silver with blue numbers, or a plain custom die (white die, white numbers, black outline by default; all three colors adjustable). Tints the chat badge to match. Needs Dice So Nice for the 3D dice. |
+| Hero Die | on without Dicer, gold | Gives the bonus die a polished-metal Dice So Nice look: gold with white numbers, chrome silver with blue numbers, or a plain custom die (white die, white numbers, black outline by default; all three colors adjustable). Tints the chat badge to match. Needs Dice So Nice for the 3D dice. |
+| Hero Die: Dicer themes | on with Dicer | With Dicer active, the Hero Die wears a Dicer theme: Polished Gold and Chrome Silver (matching the Dice So Nice looks) or one of the new skins (Amethyst, Obsidian, Starlight, Verdigris, Rose Gold). They also show on a Hero Points tab in Dicer's theme browser, and the settings window has a button that opens it there. To make your own, duplicate one in Dicer. Dice So Nice is not offered in a world that runs Dicer. |
 | Keep the Better | off | Hero Point rerolls keep the higher total instead of always the new roll. |
 | Pass the Torch | off | A player gives one Hero Point to an allied character (Token HUD button or macro). Runs on the GM's client, announced in chat. Needs a GM online. |
+| Hero Point Log | on, 100 entries | A log of Hero Point rerolls, Pass the Torch and refreshes that every player can open. Written while a GM is connected. |
+| Hero Point Refresh | GM macro | Sets Hero Points for the Party or all PCs at the start of a session: bring everyone up to N (Minimum), give N more (Add) or set exactly N (Reset). Only characters allied with the party. |
+| Sounds | on, 50% | A short set of chimes: a ping when a point is spent, a fanfare when the reroll lands, a swell on a GM refresh and a soft pair of notes for Pass the Torch. Volume and a preview button are in the settings window. |
 
 Mythic Point rerolls are untouched by all features.
 
-### Macro
+### Macros
+
+The module adds a Macros compendium and copies it into **Outrider's Mods / Hero Points** in the Macros sidebar (Observer for everyone): **Hero Point Log**, **Hero Point Refresh** (GM only) and **Hero Points Settings** (GM only).
+
+```js
+game.modules.get("outrider-hero-points").api.openHistory();   // the log
+game.modules.get("outrider-hero-points").api.refresh();       // GM: ask, then refresh
+```
 
 ```js
 game.modules.get("outrider-hero-points").api.passTheTorch();        // selected token or assigned character
@@ -45,27 +56,43 @@ grep -rn "@system-coupling" scripts/
 scripts/
   main.js              # boot: runs init/ready for every registered feature
   constants.js         # MODULE_ID, SUPPORTED_SYSTEMS, HOOK_PREFIX, slugs
-  settings.js          # featureSettings(): namespaced "<feature>.<key>" settings + menus
+  settings.js          # featureSettings(): namespaced "<feature>.<key>" settings (shown in the settings window)
   lib/
     bonus.js           # bonus choices, term builder, bonus-die marker
     reroll-context.js  # wraps Check.rerollFromMessage so preReroll handlers know the actor
     socket.js          # GM relay (module socket, no socketlib dependency)
   apps/
-    scaling-tiers.js   # ApplicationV2 tier editor
+    history-window.js  # the log window
+    settings-window.js # the settings window (ApplicationV2, DOM built in _renderHTML)
   features/
     index.js           # FEATURES registry, add new features here (order matters)
     reroll-bonus.js
+    history.js         # the Hero Point log
+    refresh.js         # GM refresh macro API
+    content.js         # copies the macro pack into the world
     hero-die.js
+    dicer-themes.js    # Dicer themes for the Hero Die
+    sounds.js          # the chimes
     keep-better.js
     pass-the-torch.js
 lang/en.json           # OHP.Features.<Feature>.*
 styles/main.css
+assets/                # module icon, Outpost icon, sounds/
+tools/make-sounds.py   # synthesises the sounds (needs ffmpeg)
 ```
 
 ## Adding a feature
 1. Create `scripts/features/<name>.js` exporting `id`, `init()`, and optionally `ready()`. Anything needing GM authority: `registerGMHandler()` in `init()`, `executeAsGM()` at runtime.
 2. Use `featureSettings(id, "<I18nKey>")` for settings; strings go under `OHP.Features.<I18nKey>`.
 3. Import it and append it to `FEATURES` in `features/index.js`.
+
+## Install
+
+Paste this manifest URL into **Add-on Modules → Install Module**:
+
+```
+https://github.com/0utrider/outrider-hero-points/releases/latest/download/module.json
+```
 
 ## License
 

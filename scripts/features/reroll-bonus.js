@@ -2,7 +2,6 @@ import { MODULE_ID, I18N, HOOK_PREFIX, HERO_POINT_SLUG } from "../constants.js";
 import { featureSettings } from "../settings.js";
 import { BONUS_CHOICES, TIER_BONUS_CHOICES, buildBonusTerms } from "../lib/bonus.js";
 import { getRerollActor } from "../lib/reroll-context.js";
-import { ScalingTiersMenu } from "../apps/scaling-tiers.js";
 
 export const id = "rerollBonus";
 const I18N_KEY = "RerollBonus";
@@ -18,36 +17,39 @@ export const settings = featureSettings(id, I18N_KEY);
 const t = (key) => `${I18N}.Features.${I18N_KEY}.${key}`;
 
 export function init() {
-  settings.register("enabled", { type: Boolean, default: true });
+  // Off for new installs since 1.5.0. Worlds that already had the module keep it on: see keepOnForOldWorlds.
+  settings.register("enabled", { type: Boolean, default: false });
+  settings.register("defaultChecked", { type: Boolean, default: false });
   settings.register("bonus", { type: String, choices: BONUS_CHOICES, default: "1d4" });
   settings.register("label", { type: String, default: "" });
   settings.register("scaling", { type: Boolean, default: false });
-  settings.register("tiers", { type: Array, default: DEFAULT_TIERS, config: false });
-  settings.registerMenu("tiersMenu", { icon: "fa-solid fa-stairs", type: ScalingTiersMenu });
+  settings.register("tiers", { type: Array, default: DEFAULT_TIERS });
 }
 
 export function ready() {
+  keepOnForOldWorlds();
   Hooks.on(`${HOOK_PREFIX}.preReroll`, onPreReroll);
   Hooks.on("renderChatMessageHTML", onRenderChatMessage);
-  Hooks.on("renderSettingsConfig", moveTiersButton);
 }
 
 /**
- * Foundry always lists settings menus at the top of a module's section. Move the
- * "Edit Tiers" button next to the "Scale by Level" checkbox and drop the
- * now-empty menu row. The button keeps its core data-action, so it still opens.
+ * Up to 1.4.4 the bonus was on by default, and Foundry stores a setting only once it is saved. A world that used
+ * the bonus without ever saving it would lose it when the default turned off, so the first GM to load 1.5.0 or
+ * later stores "on" for any world that shows signs of the module: a saved setting of ours, or a chat message from
+ * it (a bonus reroll, a Pass the Torch or refresh card). Runs once per world.
  */
-function moveTiersButton(_app, html) {
-  const root = html instanceof HTMLElement ? html : html[0];
-  const button = root?.querySelector(`button[data-key="${MODULE_ID}.${id}.tiersMenu"]`);
-  const scaling = root?.querySelector(`[name="${MODULE_ID}.${id}.scaling"]`);
-  const fields = scaling?.closest(".form-fields");
-  if (!button || !fields || fields.contains(button)) return;
-
-  const menuRow = button.closest(".form-group");
-  button.classList.add("ohp-tiers-button");
-  fields.append(button);
-  menuRow?.remove();
+function keepOnForOldWorlds() {
+  if (!game.user.isGM || settings.get("defaultChecked")) return;
+  const key = `${MODULE_ID}.${id}.enabled`;
+  const stored = game.settings.storage.get("world");
+  const saved = (k) => stored.some((s) => s.key === k);
+  const usedBefore =
+    stored.some((s) => s.key.startsWith(`${MODULE_ID}.`)) ||
+    game.messages.some((m) => m.flags?.[MODULE_ID] || m.rolls?.some((r) => r.options?.[FLAG]));
+  const writes = [];
+  if (usedBefore && !saved(key)) writes.push(settings.set("enabled", true));
+  writes.push(settings.set("defaultChecked", true));
+  Promise.all(writes).catch((err) => console.error(`${MODULE_ID} | could not settle the reroll bonus default`, err));
 }
 
 /** Tiers sorted by level, invalid rows dropped. */

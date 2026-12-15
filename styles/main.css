@@ -26,47 +26,550 @@
   font-size: 1.3em;
 }
 
-/* Scaling tiers menu */
-.ohp-tiers .ohp-tier-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4em;
-  margin: 0.5em 0;
-}
-.ohp-tiers .ohp-tier-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75em;
-}
-.ohp-tiers .ohp-tier-row label {
-  display: flex;
-  align-items: center;
-  gap: 0.35em;
-  flex: 1;
-}
-.ohp-tiers .ohp-tier-row input[type="number"] {
-  width: 4em;
-}
-.ohp-tiers .ohp-tier-row button.icon {
-  flex: 0 0 auto;
-  width: 2em;
-}
-.ohp-tiers .form-footer {
-  display: flex;
-  flex-direction: row;
-  gap: 0.5em;
-}
-.ohp-tiers .form-footer button {
-  flex: 1;
-}
-
 /* Token HUD torch button: tinted so it's distinct from Token Magic FX's flame */
 .ohp-torch-hud i {
   color: #e67e22;
 }
 
-/* "Edit Tiers" button moved next to the Scale by Level checkbox */
-.ohp-tiers-button {
-  flex: 0 0 auto;
-  margin-left: 0.5em;
+/* Hero Points settings window, laid out like the other Outrider modules. Prefix ohp-. */
+/* ---- Settings window ---------------------------------------------------- */
+
+.ohp-settings {
+  --ohp-brand: #7000d6;
+  --ohp-brand-hover: #8f00ff;
+  --ohp-ink: color-mix(in srgb, var(--ohp-brand) 45%, var(--color-text-primary, #e8e2d6));
+  --ohp-line: color-mix(in srgb, var(--ohp-brand) 35%, transparent);
+  --ohp-scroll: color-mix(in srgb, color-mix(in srgb, var(--ohp-brand) 18%, var(--color-text-secondary, #9a98a4)) 55%, transparent);
+  --ohp-scroll-hover: color-mix(in srgb, color-mix(in srgb, var(--ohp-brand) 24%, var(--color-text-secondary, #9a98a4)) 80%, transparent);
+}
+.ohp-settings .window-content {
+  padding: 0;
+}
+.ohp-set-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.ohp-set-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ohp-line);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ohp-brand) 28%, transparent), transparent 70%);
+}
+.ohp-set-logo {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--ohp-brand-hover), 0 0 10px color-mix(in srgb, var(--ohp-brand-hover) 45%, transparent);
+  flex: none;
+}
+.ohp-set-search {
+  flex: 0 0 210px;
+  height: 30px;
+}
+.ohp-set-search:focus {
+  border-color: var(--ohp-brand-hover);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ohp-brand-hover) 50%, transparent);
+  outline: none;
+}
+.ohp-set-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.ohp-set-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 170px;
+  padding: 10px 8px;
+  border-right: 1px solid var(--ohp-line);
+}
+.ohp-set-tab {
+  justify-content: flex-start;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  text-align: left;
+  --button-background-color: transparent;
+  --button-border-color: transparent;
+}
+.ohp-set-tab i {
+  width: 16px;
+  text-align: center;
+  color: var(--ohp-ink);
+}
+.ohp-set-tab:hover {
+  --button-hover-background-color: color-mix(in srgb, var(--ohp-brand) 25%, transparent);
+  --button-hover-border-color: color-mix(in srgb, var(--ohp-brand) 60%, transparent);
+}
+.ohp-set-tab.active {
+  --button-background-color: var(--ohp-brand);
+  --button-border-color: var(--ohp-brand-hover);
+  --button-text-color: #fff;
+  --button-hover-background-color: var(--ohp-brand-hover);
+  --button-hover-text-color: #fff;
+  font-weight: 600;
+}
+.ohp-set-tab.active i {
+  color: #fff;
+}
+.ohp-set-panels {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 6px 14px 12px;
+  /* A thin, quiet scrollbar: a grey with a hint of the brand violet, well under the active tab and hover tints. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--ohp-scroll) transparent;
+}
+.ohp-set-panels:hover {
+  scrollbar-color: var(--ohp-scroll-hover) transparent;
+}
+.ohp-set-panel {
+  display: none;
+}
+.ohp-set-panel.active {
+  display: block;
+}
+.ohp-set-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ohp-line);
+}
+.ohp-set-panel-head h3 {
+  margin: 0;
+  border: none;
+  font-size: var(--font-size-12, 12px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ohp-ink);
+}
+.ohp-set-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 10px 2px 10px 10px;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--ohp-brand) 18%, transparent);
+}
+.ohp-set-row:hover {
+  border-left-color: color-mix(in srgb, var(--ohp-brand) 70%, transparent);
+  background: color-mix(in srgb, var(--ohp-brand) 7%, transparent);
+}
+.ohp-set-text strong {
+  font-size: var(--font-size-14, 14px);
+}
+.ohp-set-text p {
+  margin: 2px 0 0;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-text-secondary);
+}
+.ohp-set-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ohp-set-controls select {
+  min-width: 160px;
+}
+
+/* On/off switch in brand purple. */
+.ohp-set-toggle {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex: none;
+}
+.ohp-set-toggle input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.ohp-set-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text-secondary, #888) 35%, transparent);
+  transition: background-color 120ms;
+}
+.ohp-set-slider::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f2ecff;
+  transition: transform 120ms;
+}
+.ohp-set-toggle input:checked + .ohp-set-slider {
+  background: var(--ohp-brand);
+  box-shadow: 0 0 0 1px var(--ohp-brand-hover);
+}
+.ohp-set-toggle input:checked + .ohp-set-slider::after {
+  transform: translateX(18px);
+}
+.ohp-set-toggle input:disabled {
+  cursor: not-allowed;
+}
+.ohp-set-toggle input:focus-visible + .ohp-set-slider {
+  outline: 2px solid var(--ohp-brand-hover);
+  outline-offset: 2px;
+}
+
+/* Search shows matching rows from every tab. */
+.ohp-settings.ohp-searching .ohp-set-panel.has-match {
+  display: block;
+}
+.ohp-settings.ohp-searching .ohp-set-panel:not(.has-match) {
+  display: none;
+}
+.ohp-settings.ohp-searching .ohp-set-tab.active {
+  --button-background-color: transparent;
+  --button-text-color: var(--color-text-primary);
+  font-weight: normal;
+}
+.ohp-set-row[hidden] {
+  display: none;
+}
+
+/* A field changed since the window opened: a 3px inset brand bar and a small "(changed)" after the label. */
+.ohp-set-row.is-changed {
+  box-shadow: inset 3px 0 0 var(--ohp-brand);
+}
+.ohp-set-row.is-changed .ohp-set-text strong::after {
+  content: " (changed)";
+  font-size: 0.8em;
+  font-style: italic;
+  font-weight: normal;
+  color: var(--ohp-ink);
+}
+.ohp-set-reset-field {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+}
+.ohp-set-reset-field:disabled {
+  opacity: 0.35;
+}
+
+.ohp-set-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ohp-line);
+}
+/* Links to other windows and pages at the left, Reset and Save at the right; each group wraps whole. */
+.ohp-set-links,
+.ohp-set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ohp-set-actions {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.ohp-set-footer button {
+  flex: none;
+  width: auto;
+  padding: 0 12px;
+}
+.ohp-set-footer .ohp-set-link {
+  --button-border-color: var(--ohp-brand-hover);
+  --button-hover-background-color: color-mix(in srgb, var(--ohp-brand) 30%, transparent);
+}
+
+.ohp-set-footer button img {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  flex: none;
+}
+
+.ohp-set-panel-note {
+  margin: 0 0 4px;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-text-secondary);
+}
+.ohp-set-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-10, 10px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+.ohp-set-column select {
+  min-width: 110px;
+  height: 26px;
+  font-size: var(--font-size-12, 12px);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.ohp-set-controls input[type="color"],
+.ohp-set-art input[type="color"] {
+  width: 44px;
+  height: 26px;
+  padding: 0 2px;
+  flex: none;
+}
+.ohp-set-controls input[type="range"] {
+  width: 110px;
+}
+/* Image sliders sit under their color, and only while a custom image is shown in it. */
+.ohp-set-row[data-row^="adjust."] {
+  padding-left: 26px;
+}
+.ohp-set-row.is-unused {
+  display: none;
+}
+.ohp-set-preview {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.ohp-set-preview img {
+  width: 36px;
+  height: 36px;
+  border: none;
+  object-fit: contain;
+}
+.ohp-set-art {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ohp-set-art[hidden],
+.ohp-set-error[hidden],
+.ohp-set-help[hidden] {
+  display: none;
+}
+.ohp-set-art textarea {
+  flex: 1;
+  min-height: 3.5em;
+  resize: vertical;
+  font-family: var(--font-monospace, monospace);
+  font-size: var(--font-size-11, 11px);
+}
+.ohp-set-art input[type="text"] {
+  flex: 1;
+}
+.ohp-set-browse {
+  flex: none;
+  width: 30px;
+}
+.ohp-set-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-level-warning, #e0a040);
+}
+.ohp-set-help {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: var(--font-size-12, 12px);
+}
+.ohp-set-help button {
+  flex: none;
+  width: auto;
+}
+
+/* Scaling tiers editor inside a settings row */
+.ohp-set-tiers { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.ohp-set-tier { display: flex; align-items: center; gap: 8px; }
+.ohp-set-tier input[type="number"] { width: 3.6em; }
+.ohp-set-tier select { min-width: 90px; }
+.ohp-set-tier button { flex: none; width: 26px; height: 26px; min-height: 0; padding: 0; line-height: 1; }
+.ohp-set-controls input[type="text"] { min-width: 160px; }
+.ohp-set-row.is-unused { display: grid; opacity: 0.45; }
+.ohp-set-row.is-unused .ohp-set-controls { pointer-events: none; }
+.ohp-set-footer button.ohp-set-test { --button-border-color: var(--ohp-brand-hover); }
+.ohp-set-root .ohp-set-empty { margin: 8px 0; color: var(--color-text-secondary); font-style: italic; }
+
+/* ---- Hero Point log ------------------------------------------------------- */
+
+.ohp-history {
+  --ohp-brand: #7000d6;
+  --ohp-brand-hover: #8f00ff;
+  --ohp-gold: #d4af37;
+  --ohp-line: color-mix(in srgb, var(--ohp-brand) 35%, transparent);
+}
+.ohp-history .window-content { padding: 0; }
+.ohp-log-root { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ohp-log-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ohp-line);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ohp-brand) 30%, transparent), color-mix(in srgb, var(--ohp-gold) 10%, transparent) 70%, transparent);
+}
+.ohp-log-top img {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--ohp-gold), 0 0 12px color-mix(in srgb, var(--ohp-gold) 45%, transparent);
+}
+.ohp-log-top h2 { margin: 0; border: none; font-size: var(--font-size-18, 18px); letter-spacing: 0.04em; color: var(--ohp-gold); }
+.ohp-log-top p { margin: 2px 0 0; font-size: var(--font-size-12, 12px); color: var(--color-text-secondary); }
+.ohp-log-filters { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--ohp-line); }
+.ohp-log-filters button {
+  flex: none;
+  width: auto;
+  height: 26px;
+  padding: 0 12px;
+  --button-background-color: transparent;
+  --button-border-color: var(--ohp-line);
+}
+.ohp-log-filters button:hover { --button-hover-border-color: var(--ohp-brand-hover); }
+.ohp-log-filters button.active {
+  --button-background-color: var(--ohp-brand);
+  --button-border-color: var(--ohp-brand-hover);
+  --button-text-color: #fff;
+}
+.ohp-log-filters .ohp-log-clear { margin-left: auto; }
+.ohp-log-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 12px 12px;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ohp-brand) 40%, transparent) transparent;
+}
+.ohp-log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 8px 8px 10px;
+  border-left: 3px solid var(--ohp-gold);
+  border-bottom: 1px solid color-mix(in srgb, var(--ohp-brand) 18%, transparent);
+}
+.ohp-log-entry:hover { background: color-mix(in srgb, var(--ohp-brand) 8%, transparent); }
+.ohp-log-entry > i { flex: none; width: 18px; margin-top: 2px; text-align: center; color: var(--ohp-gold); }
+.ohp-log-entry[data-type="torch"] { border-left-color: #e67e22; }
+.ohp-log-entry[data-type="torch"] > i { color: #e67e22; }
+.ohp-log-entry[data-type="refresh"] { border-left-color: #3fb8af; }
+.ohp-log-entry[data-type="refresh"] > i { color: #3fb8af; }
+.ohp-log-entry p { margin: 0; }
+.ohp-log-entry small { color: var(--color-text-secondary); }
+.ohp-log-user::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: var(--c);
+}
+.ohp-log-tag {
+  padding: 0 0.4em;
+  border: 1px solid color-mix(in srgb, var(--ohp-gold) 60%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ohp-gold) 16%, transparent);
+  font-size: 0.9em;
+}
+.ohp-log-empty { padding: 24px 0; text-align: center; color: var(--color-text-secondary); font-style: italic; }
+
+/* Refresh announcement */
+.ohp-refresh { border-left-color: #3fb8af; background: color-mix(in srgb, #3fb8af 12%, transparent); }
+.ohp-refresh i { color: #3fb8af; }
+
+/* Sub-headings inside a settings tab (Appearance: Dicer, Dice So Nice). */
+.ohp-set-sub {
+  margin: 14px 0 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ohp-line);
+}
+.ohp-set-sub h4 {
+  margin: 0;
+  font-family: var(--font-h3, serif);
+  font-size: var(--font-size-16, 16px);
+  color: var(--ohp-brand-hover);
+}
+.ohp-set-sub p {
+  margin: 2px 0 0;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-text-secondary);
+}
+.ohp-set-sub .ohp-set-missing {
+  margin-top: 6px;
+  color: var(--color-level-warning, #d98a00);
+}
+.ohp-set-row + .ohp-set-sub:first-child,
+.ohp-set-panel-head + .ohp-set-sub {
+  border-top: 0;
+}
+.ohp-searching .ohp-set-sub {
+  display: none;
+}
+
+/* Hero Points in Dicer's theme browser: the Outrider brand look, as Dicey does it. */
+.dicer-theme-browser {
+  --ohp-brand: #7000d6;
+  --ohp-brand-hover: #8f00ff;
+  --ohp-ink: color-mix(in srgb, var(--ohp-brand) 45%, var(--color-text-primary, #e8e2d6));
+}
+.dicer-theme-browser .dicer-theme-card.ohp-card {
+  border-color: color-mix(in srgb, var(--ohp-brand) 75%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ohp-brand) 22%, var(--dicer-surface)) 0%, var(--dicer-surface) 60%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ohp-brand) 20%, transparent);
+}
+.dicer-theme-browser .dicer-theme-card.ohp-card:hover {
+  border-color: var(--ohp-brand-hover);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ohp-brand) 32%, var(--dicer-surface-strong)) 0%, var(--dicer-surface-strong) 60%);
+}
+.dicer-theme-browser .dicer-theme-card.ohp-card .dicer-stage {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ohp-brand) 45%, transparent);
+}
+.dicer-theme-browser .dicer-theme-card.ohp-card.is-selected {
+  border-color: var(--dicer-accent);
+  box-shadow: 0 0 0 1px var(--dicer-accent), 0 0 12px color-mix(in srgb, var(--ohp-brand-hover) 55%, transparent);
+}
+.dicer-theme-browser :is(.ohp-card, .ohp-card.dicer-theme-detail) .dicer-badge {
+  border-color: color-mix(in srgb, var(--ohp-brand) 70%, transparent);
+  background: color-mix(in srgb, var(--ohp-brand) 16%, transparent);
+  color: var(--ohp-ink);
+}
+.dicer-theme-browser .dicer-segmented button.ohp-tab {
+  --button-text-color: var(--ohp-ink);
+  --button-hover-background-color: color-mix(in srgb, var(--ohp-brand) 30%, transparent);
+  --button-hover-text-color: var(--color-text-emphatic, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ohp-brand) 55%, transparent);
+}
+.dicer-theme-browser .dicer-segmented button.ohp-tab.active {
+  --button-background-color: var(--ohp-brand);
+  --button-hover-background-color: var(--ohp-brand-hover);
+  --button-text-color: #fff;
+  --button-hover-text-color: #fff;
+  box-shadow: none;
+}
+.dicer-theme-browser .dicer-segmented button.ohp-tab.active .dicer-count {
+  color: rgba(255, 255, 255, 0.75);
 }

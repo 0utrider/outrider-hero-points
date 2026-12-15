@@ -1,0 +1,15 @@
+{
+  "_id": "ohpMacRefresh001",
+  "name": "Hero Point Refresh",
+  "type": "script",
+  "img": "modules/outrider-hero-points/assets/outrider-hero-points.webp",
+  "scope": "global",
+  "command": "// Tops player characters up to a number of Hero Points, for the start of a session (GM only).\n// Part of Outrider's Outpost - 0utrider.github.io/outpost\nconst api = game.modules.get(\"outrider-hero-points\")?.api;\nif (!api?.refresh) ui.notifications.warn(\"Outrider's Hero Points is not active in this world.\");\nelse if (!game.user.isGM) ui.notifications.warn(\"Only a GM can refresh Hero Points.\");\nelse api.refresh();\n",
+  "folder": null,
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!macros!ohpMacRefresh001"
+}

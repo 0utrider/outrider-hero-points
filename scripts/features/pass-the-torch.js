@@ -1,6 +1,7 @@
 import { MODULE_ID, I18N, HERO_POINT_SLUG } from "../constants.js";
 import { featureSettings } from "../settings.js";
 import { executeAsGM, registerGMHandler } from "../lib/socket.js";
+import { record } from "./history.js";
 
 /**
  * Pass the Torch: a player gives one of their Hero Points to an allied
@@ -66,6 +67,7 @@ export async function passTheTorch(giver = defaultGiver()) {
 
   const recipientUuid = await foundry.applications.api.DialogV2.wait({
     window: { title: loc("DialogTitle"), icon: "fa-solid fa-fire-flame-curved" },
+    position: { width: 420 },
     content: `
       <p>${loc("DialogText", { name: esc(giver.name), value: own.value })}</p>
       <div class="form-group">
@@ -119,6 +121,7 @@ async function gmTransfer({ giverUuid, recipientUuid }, userId) {
       </div>`,
     flags: { [MODULE_ID]: { passTheTorch: { giverUuid, recipientUuid } } },
   });
+  await record({ type: "torch", userId, actor: giver.name, recipient: recipient.name });
 }
 
 /** Adds a torch button to the Token HUD for owned characters with Hero Points. */

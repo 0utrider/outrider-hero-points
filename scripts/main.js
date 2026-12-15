@@ -2,6 +2,7 @@ import { MODULE_ID, SUPPORTED_SYSTEMS } from "./constants.js";
 import { FEATURES } from "./features/index.js";
 import { installRerollContext } from "./lib/reroll-context.js";
 import { initSocket } from "./lib/socket.js";
+import { SettingsWindow } from "./apps/settings-window.js";
 
 const log = (...args) => console.log(`${MODULE_ID} |`, ...args);
 
@@ -24,6 +25,14 @@ Hooks.once("init", () => {
   // Public API for macros: game.modules.get("outrider-hero-points").api
   game.modules.get(MODULE_ID).api = {};
   runPhase("init");
+  game.settings.registerMenu(MODULE_ID, "settings", {
+    name: "OHP.Window.Menu.Name",
+    label: "OHP.Window.Menu.Label",
+    hint: "OHP.Window.Menu.Hint",
+    icon: "fa-solid fa-circle-h",
+    type: SettingsWindow,
+    restricted: true,
+  });
   log(`initialized ${FEATURES.length} feature(s): ${FEATURES.map((f) => f.id).join(", ")}`);
 });
 

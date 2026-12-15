@@ -7,3 +7,6 @@ Thumbs.db
 .idea/
 *.swp
 .env
+
+# LevelDB macro pack: keep its (empty) .log
+!packs/**/*.log

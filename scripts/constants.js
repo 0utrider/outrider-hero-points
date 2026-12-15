@@ -16,3 +16,6 @@ export const HERO_POINT_SLUG = "hero-points";
 
 /** Marker set on the bonus die/number term's options so other features can find it. */
 export const BONUS_TERM_MARKER = "ohpBonus";
+
+/** CSS class prefix (literal, never built from the module id). */
+export const CSS = "ohp";

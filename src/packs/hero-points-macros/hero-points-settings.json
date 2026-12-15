@@ -1,0 +1,15 @@
+{
+  "_id": "ohpMacSettings01",
+  "name": "Hero Points Settings",
+  "type": "script",
+  "img": "modules/outrider-hero-points/assets/outrider-hero-points.webp",
+  "scope": "global",
+  "command": "// Opens the Outrider's Hero Points settings window (GM only).\n// Part of Outrider's Outpost - 0utrider.github.io/outpost\nconst menu = game.modules.get(\"outrider-hero-points\")?.active && game.settings.menus.get(\"outrider-hero-points.settings\");\nif (!menu) ui.notifications.warn(\"Outrider's Hero Points is not active in this world.\");\nelse if (!game.user.isGM) ui.notifications.warn(\"Only a GM can change Hero Points settings.\");\nelse new menu.type().render({ force: true });\n",
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!macros!ohpMacSettings01"
+}
