@@ -3,7 +3,7 @@ import { featureSettings } from "../settings.js";
 import { macrosNeedSync, packsNeedPlacement, supported, syncModuleMacros, syncModulePacks } from "../lib/outrider-mods.js";
 
 /**
- * World content: the Macros compendium (Hero Point Log, Hero Point Refresh, Hero Points Settings) is
+ * World content: the Macros compendium (Hero Point Log, Hero Point Refresh, Hero Points Settings, Pass the Torch) is
  * copied into world macros in the shared "Outrider's Mods" folder, in a subfolder of its own, with
  * Observer for everyone (the shared helper in scripts/lib/outrider-mods.js, copied from om-MASTER).
  * Only the active GM syncs, once per module version and again whenever a pack or macro is found out of place.

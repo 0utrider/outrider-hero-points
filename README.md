@@ -18,18 +18,24 @@ All settings live in one window: **Configure Settings → Outrider's Hero Points
 | Reroll Bonus | off, `+1d4` when on | Adds `+1`/`+2`/`+3` or a die (`+1d2`…`+5d2`, `+1d4`…`+3d4`, `+1d6`…`+1d20`) to Hero Point rerolls. Off for new installs since 1.5.0; worlds that already used the module keep it on. |
 | Reroll Bonus: Scale by Level | off | Bonus comes from GM-editable level tiers instead (default 1d4 @ 1, 1d6 @ 7, 1d8 @ 13). Tiers can scale down, and `+0` is allowed. |
 | Hero Die | on without Dicer, gold | Gives the bonus die a polished-metal Dice So Nice look: gold with white numbers, chrome silver with blue numbers, or a plain custom die (white die, white numbers, black outline by default; all three colors adjustable). Tints the chat badge to match. Needs Dice So Nice for the 3D dice. |
-| Hero Die: Dicer themes | on with Dicer | With Dicer active, the Hero Die wears a Dicer theme: Polished Gold and Chrome Silver (matching the Dice So Nice looks) or one of the new skins (Amethyst, Obsidian, Starlight, Verdigris, Rose Gold). They also show on a Hero Points tab in Dicer's theme browser, and the settings window has a button that opens it there. To make your own, duplicate one in Dicer. Dice So Nice is not offered in a world that runs Dicer. |
+| Hero Die: Dicer themes | on with Dicer | With Dicer active, the Hero Die wears a Dicer theme: Polished Gold and Chrome Silver (matching the Dice So Nice looks) or one of the new skins (Amethyst, Obsidian, Starlight, Verdigris, Rose Gold). They also show on a Hero Points tab in Dicer's theme browser, and the settings window has a button that opens it there. To make your own (Dicer 1.5.23 or newer), duplicate one in Dicer, edit the copy, then pick it under Theme. Players see it without owning it, and it stays a Hero Points theme through Dicer's export and import (pick it again after an import). Dice So Nice is not offered in a world that runs Dicer. |
+| Holiday Hero Die | on with Dicer and Dicey | While a holiday is in season, the Hero Die can wear [Dicey](https://github.com/0utrider/dicey)'s holiday look in place of the theme. Needs a Dicey release that supports it. |
 | Keep the Better | off | Hero Point rerolls keep the higher total instead of always the new roll. |
+| Reroll Rules: Rule | Standard | Galactic (a d20 result under 10 counts as 10) or Keeley's (the d20 is replaced by 1d10 + 10). |
+| Reroll Rules: Doubles refund | off | Rolling the same natural number as the original gives the Hero Point back. Not used with Keeley's. |
+| Reroll Rules: Bad-luck refund | off | A reroll that is still a failure, or a worse degree than before, gives the Hero Point back. |
 | Pass the Torch | off | A player gives one Hero Point to an allied character (Token HUD button or macro). Runs on the GM's client, announced in chat. Needs a GM online. |
-| Hero Point Log | on, 100 entries | A log of Hero Point rerolls, Pass the Torch and refreshes that every player can open. Written while a GM is connected. |
+| Hero Point Log | on, 100 entries | A log of Hero Point rerolls, refunds, Pass the Torch and refreshes that every player can open. Written while a GM is connected. |
 | Hero Point Refresh | GM macro | Sets Hero Points for the Party or all PCs at the start of a session: bring everyone up to N (Minimum), give N more (Add) or set exactly N (Reset). Only characters allied with the party. |
 | Sounds | on, 50% | A short set of chimes: a ping when a point is spent, a fanfare when the reroll lands, a swell on a GM refresh and a soft pair of notes for Pass the Torch. Volume and a preview button are in the settings window. |
+
+A Hero Point reroll card carries a small tag for each reroll rule in force (and for Keep the Better). The rule that gave the point back is drawn solid.
 
 Mythic Point rerolls are untouched by all features.
 
 ### Macros
 
-The module adds a Macros compendium and copies it into **Outrider's Mods / Hero Points** in the Macros sidebar (Observer for everyone): **Hero Point Log**, **Hero Point Refresh** (GM only) and **Hero Points Settings** (GM only).
+The module adds a Macros compendium and copies it into **Outrider's Mods / Hero Points** in the Macros sidebar (Observer for everyone): **Hero Point Log**, **Hero Point Refresh** (GM only), **Pass the Torch** and **Hero Points Settings** (GM only).
 
 ```js
 game.modules.get("outrider-hero-points").api.openHistory();   // the log
@@ -74,6 +80,7 @@ scripts/
     dicer-themes.js    # Dicer themes for the Hero Die
     sounds.js          # the chimes
     keep-better.js
+    reroll-rules.js    # Galactic, Keeley's and the refunds
     pass-the-torch.js
 lang/en.json           # OHP.Features.<Feature>.*
 styles/main.css

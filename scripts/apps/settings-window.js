@@ -8,13 +8,26 @@
 import { CSS, MODULE_ID } from "../constants.js";
 import { BONUS_CHOICES, TIER_BONUS_CHOICES } from "../lib/bonus.js";
 import { MAX_CHOICES } from "../features/history.js";
+import { RULES } from "../features/reroll-rules.js";
 import { VOLUME_CHOICES, play as playSound } from "../features/sounds.js";
-import { CHOICES as DICER_CHOICES, dicerActive, openDicerThemes } from "../features/dicer-themes.js";
+import { CHOICES as DICER_CHOICES, dicerActive, diceyActive, openDicerThemes } from "../features/dicer-themes.js";
 import { dsnActive } from "../features/hero-die.js";
 
 const noDicer = () => !dicerActive();
 const noDsn = () => !dsnActive() || dicerActive(); // Dice So Nice cannot be used in a world that runs Dicer, for now
 const dsnMissing = () => !dsnActive();
+const noDicey = () => noDicer() || !diceyActive();
+/** Where to get a module that is not installed. */
+const LINKS = {
+  dicer: "https://github.com/roileaf/dicer",
+  dsn: "https://foundryvtt.com/packages/dice-so-nice",
+  dicey: "https://github.com/0utrider/dicey",
+};
+/** Archives of Nethys pages for the reroll rules, by game system where they differ. */
+const RULE_LINKS = {
+  standard: { pf2e: "https://2e.aonprd.com/Rules.aspx?ID=2333", sf2e: "https://2e.aonsrd.com/rules/729-hero-points" },
+  galactic: { any: "https://2e.aonsrd.com/rules/857-galactic-hero-points" },
+};
 
 /** The first dice bonus the form would roll (the flat ones have no die to show), or null. */
 const diceFormula = (v, tiers) =>
@@ -28,6 +41,18 @@ const OUTPOST_URL = "https://0utrider.github.io/outpost/";
 const T = (key, data) => (data ? game.i18n.format(`OHP.Window.${key}`, data) : game.i18n.localize(`OHP.Window.${key}`));
 const esc = (s) => foundry.utils.escapeHTML?.(String(s)) ?? String(s);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+const ruleName = (name) => game.i18n.localize(`OHP.Features.RerollRules.Rule.${name}`);
+const ruleChoices = () => Object.fromEntries(Object.entries(RULES).map(([k, name]) => [k, ruleName(name)]));
+/** One line per rule: its name in bold (linked to its rules page when it has one), then what it does. */
+const ruleHint = () =>
+  Object.entries(RULES)
+    .map(([k, name]) => {
+      const url = RULE_LINKS[k]?.[game.system.id] ?? RULE_LINKS[k]?.any;
+      const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(ruleName(name))}</a>` : esc(ruleName(name));
+      return `<p><strong>${title}</strong>: ${esc(game.i18n.localize(`OHP.Window.Field.rerollRules.rule.Lines.${k}`))}</p>`;
+    })
+    .join("");
 
 const heroColors = () => ({
   gold: game.i18n.localize("OHP.Features.HeroDie.Color.Gold"),
@@ -56,11 +81,13 @@ const SECTIONS = [
     icon: "fa-solid fa-circle-h",
     fields: [
       { key: "heroDie.test", type: "button", action: "testDie", disabled: (v, tiers) => !diceFormula(v, tiers) || !drawnBy(v) },
-      { key: "heading.dicer", type: "heading", missing: noDicer },
+      { key: "heading.dicer", type: "heading", missing: noDicer, link: LINKS.dicer },
       { key: "dicerThemes.enabled", type: "switch", unavailable: noDicer },
       { key: "dicerThemes.theme", type: "select", choices: DICER_CHOICES, unused: (v) => noDicer() || !v("dicerThemes.enabled") },
       { key: "dicerThemes.open", type: "button", action: "openDicer", label: "OpenDicer", icon: "fa-solid fa-dice-d20", disabled: (v) => noDicer() || !v("dicerThemes.enabled") },
-      { key: "heading.dsn", type: "heading", missing: noDsn, why: () => (dicerActive() ? "BlockedByDicer" : "Missing") },
+      { key: "heading.dicey", type: "heading", missing: noDicey, why: () => (noDicer() ? "NeedsDicer" : "Missing"), link: LINKS.dicey, linkIf: () => !diceyActive() },
+      { key: "dicerThemes.dicey", type: "switch", unavailable: noDicey, unused: (v) => noDicey() || !v("dicerThemes.enabled") },
+      { key: "heading.dsn", type: "heading", missing: noDsn, why: () => (dicerActive() ? "BlockedByDicer" : "Missing"), link: LINKS.dsn, linkIf: () => !dsnActive() && !dicerActive() },
       { key: "heroDie.enabled", type: "switch", unavailable: noDsn },
       { key: "heroDie.color", type: "select", choices: heroColors, unused: (v) => noDsn() || !v("heroDie.enabled") },
       ...["heroDie.customColor", "heroDie.customNumberColor", "heroDie.customOutlineColor"].map((key) => ({
@@ -88,7 +115,16 @@ const SECTIONS = [
       { key: "sounds.preview", type: "button", action: "playSounds", label: "PlaySounds", icon: "fa-solid fa-play", disabled: (v) => !v("sounds.enabled") },
     ],
   },
-  { id: "keep", icon: "fa-solid fa-arrow-up-right-dots", fields: [{ key: "keepBetter.enabled", type: "switch" }] },
+  {
+    id: "keep",
+    icon: "fa-solid fa-arrow-up-right-dots",
+    fields: [
+      { key: "keepBetter.enabled", type: "switch" },
+      { key: "rerollRules.rule", type: "select", choices: ruleChoices, hintHtml: ruleHint },
+      { key: "rerollRules.doubles", type: "switch", unused: (v) => v("rerollRules.rule") === "keeley" },
+      { key: "rerollRules.badLuckRefund", type: "switch" },
+    ],
+  },
   {
     id: "torch",
     icon: "fa-solid fa-fire-flame-curved",
@@ -98,6 +134,9 @@ const SECTIONS = [
     ],
   },
 ];
+
+/** Tabs in alphabetical order of their (translated) names. */
+const sortedSections = () => [...SECTIONS].sort((a, b) => T(`Tab.${a.id}`).localeCompare(T(`Tab.${b.id}`), game.i18n.lang));
 
 const fields = () => SECTIONS.flatMap((s) => s.fields).filter((f) => f.type !== "button" && f.type !== "heading");
 const fieldOf = (key) => fields().find((f) => f.key === key);
@@ -135,7 +174,7 @@ export class SettingsWindow extends ApplicationV2 {
     tag: "form",
     classes: [`${CSS}-settings`],
     window: { title: "OHP.Window.Title", icon: "fa-solid fa-circle-h", resizable: true },
-    position: { width: 780, height: 560 },
+    position: { width: 1040, height: 680 },
     form: { handler: SettingsWindow.#onSubmit, closeOnSubmit: false, submitOnChange: false },
     actions: {
       // not "tab": that name is Foundry's own tab action
@@ -152,7 +191,7 @@ export class SettingsWindow extends ApplicationV2 {
     },
   };
 
-  #tab = SECTIONS[0].id;
+  #tab = sortedSections()[0].id;
   #query = "";
   #base = new Map(); // key -> what the field held when it was drawn
 
@@ -170,13 +209,13 @@ export class SettingsWindow extends ApplicationV2 {
       return `<div class="${CSS}-set-sub" data-heading="${f.key}">
         <h4>${esc(game.i18n.localize(`${base}.Name`))}</h4>
         <p>${esc(game.i18n.localize(`${base}.Hint`))}</p>
-        <p class="${CSS}-set-missing"${f.missing() ? "" : " hidden"}><i class="fa-solid fa-triangle-exclamation"></i> <span>${esc(game.i18n.localize(`${base}.${f.why?.() ?? "Missing"}`))}</span></p>
+        <p class="${CSS}-set-missing"${f.missing() ? "" : " hidden"}><i class="fa-solid fa-triangle-exclamation"></i> <span>${esc(game.i18n.localize(`${base}.${f.why?.() ?? "Missing"}`))}</span>${f.link && (f.linkIf?.() ?? true) ? ` <a href="${esc(f.link)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${esc(T("GetIt"))}</a>` : ""}</p>
       </div>`;
     }
     const name = `OHP.Window.Field.${f.key}`;
     const label = esc(game.i18n.localize(`${name}.Name`));
-    const hint = esc(game.i18n.localize(`${name}.Hint`));
-    const text = `<div class="${CSS}-set-text"><strong>${label}</strong><p>${hint}</p></div>`;
+    const hint = f.hintHtml ? f.hintHtml() : `<p>${esc(game.i18n.localize(`${name}.Hint`))}</p>`;
+    const text = `<div class="${CSS}-set-text"><strong>${label}</strong>${hint}</div>`;
     const wrap = (inner, reset = true) => `
       <div class="${CSS}-set-row" data-row="${f.key}">
         ${text}
@@ -219,10 +258,10 @@ export class SettingsWindow extends ApplicationV2 {
       </header>
       <div class="${CSS}-set-body">
         <nav class="${CSS}-set-nav">
-          ${SECTIONS.map((s) => `<button type="button" class="${CSS}-set-tab${s.id === this.#tab ? " active" : ""}" data-action="pickTab" data-tab="${s.id}"><i class="${s.icon}"></i> ${esc(T(`Tab.${s.id}`))}</button>`).join("")}
+          ${sortedSections().map((s) => `<button type="button" class="${CSS}-set-tab${s.id === this.#tab ? " active" : ""}" data-action="pickTab" data-tab="${s.id}"><i class="${s.icon}"></i> ${esc(T(`Tab.${s.id}`))}</button>`).join("")}
         </nav>
         <div class="${CSS}-set-panels">
-          ${SECTIONS.map(
+          ${sortedSections().map(
             (s) => `<section class="${CSS}-set-panel${s.id === this.#tab ? " active" : ""}" data-panel="${s.id}">
               <header class="${CSS}-set-panel-head"><h3>${esc(T(`Tab.${s.id}`))}</h3></header>
               ${s.fields.map((f) => this.#fieldHtml(f)).join("")}

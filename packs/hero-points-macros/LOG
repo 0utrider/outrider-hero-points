@@ -1,5 +1,15 @@
-2026/12/15-00:12:34.366719 7a0caaffd6c0 Delete type=3 #1
-2026/12/15-00:12:34.373684 7a0ca9ffb6c0 Level-0 table #5: started
-2026/12/15-00:12:34.376805 7a0ca9ffb6c0 Level-0 table #5: 1008 bytes OK
-2026/12/15-00:12:34.380154 7a0ca9ffb6c0 Delete type=0 #3
-2026/12/15-00:12:34.380291 7a0ca9ffb6c0 Manual compaction at level-0 from '!macros!ohpMacLog0000001' @ 72057594037927935 : 1 .. '!macros!ohpMacSettings01' @ 0 : 0; will stop at (end)
+2026/12/15-11:30:13.339621 7d9beffff6c0 Recovering log #4
+2026/12/15-11:30:13.347750 7d9beffff6c0 Delete type=0 #4
+2026/12/15-11:30:13.347854 7d9beffff6c0 Delete type=3 #2
+2026/12/15-11:30:13.352176 7d9beeffd6c0 Level-0 table #9: started
+2026/12/15-11:30:13.356645 7d9beeffd6c0 Level-0 table #9: 1152 bytes OK
+2026/12/15-11:30:13.359745 7d9beeffd6c0 Delete type=0 #7
+2026/12/15-11:30:13.359846 7d9beeffd6c0 Manual compaction at level-0 from '!macros!ohpMacLog0000001' @ 72057594037927935 : 1 .. '!macros!ohpMacTorch00001' @ 0 : 0; will stop at (end)
+2026/12/15-11:30:13.359912 7d9beeffd6c0 Manual compaction at level-1 from '!macros!ohpMacLog0000001' @ 72057594037927935 : 1 .. '!macros!ohpMacTorch00001' @ 0 : 0; will stop at '!macros!ohpMacTorch00001' @ 7 : 1
+2026/12/15-11:30:13.359917 7d9beeffd6c0 Compacting 1@1 + 1@2 files
+2026/12/15-11:30:13.362141 7d9beeffd6c0 Generated table #10@1: 4 keys, 1152 bytes
+2026/12/15-11:30:13.362149 7d9beeffd6c0 Compacted 1@1 + 1@2 files => 1152 bytes
+2026/12/15-11:30:13.365222 7d9beeffd6c0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/15-11:30:13.365278 7d9beeffd6c0 Delete type=2 #9
+2026/12/15-11:30:13.365320 7d9beeffd6c0 Delete type=2 #5
+2026/12/15-11:30:13.365449 7d9beeffd6c0 Manual compaction at level-1 from '!macros!ohpMacTorch00001' @ 7 : 1 .. '!macros!ohpMacTorch00001' @ 0 : 0; will stop at (end)

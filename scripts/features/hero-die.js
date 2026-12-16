@@ -1,7 +1,7 @@
 import { I18N, HOOK_PREFIX, HERO_POINT_SLUG } from "../constants.js";
 import { featureSettings } from "../settings.js";
 import { findBonusDice } from "../lib/bonus.js";
-import { dicerActive, heroLook, heroTint } from "./dicer-themes.js";
+import { dicerActive, heroLooks } from "./dicer-themes.js";
 import { lookForDie } from "../lib/dicer-looks.js";
 
 /**
@@ -142,9 +142,10 @@ function onPreReroll(_oldRoll, newRoll, resource) {
   if (!dice.length) return;
 
   const choice = currentChoice();
-  const look = heroLook(); // a Dicer theme, when Dicer is active and the GM uses them
+  const hero = heroLooks(); // a Dicer theme (or a holiday look from Dicey), when Dicer is active and the GM uses them
+  const look = hero?.look ?? null;
   if (!look && (!settings.get("enabled") || dicerActive())) return; // Dice So Nice styling is not used in a world that runs Dicer
-  const badgeColor = look ? heroTint() : choice === "custom" ? customBadgeColor() : BADGE[choice];
+  const badgeColor = look ? hero.tint : choice === "custom" ? customBadgeColor() : BADGE[choice];
   for (const die of dice) {
     if (look) die.options.appearance = lookForDie(look, die);
     else {

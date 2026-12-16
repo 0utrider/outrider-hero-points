@@ -12,10 +12,11 @@ import * as rerollBonus from "./reroll-bonus.js";
 import * as heroDie from "./hero-die.js";
 import * as dicerThemes from "./dicer-themes.js";
 import * as keepBetter from "./keep-better.js";
+import * as rerollRules from "./reroll-rules.js";
 import * as passTheTorch from "./pass-the-torch.js";
 import * as history from "./history.js";
 import * as refresh from "./refresh.js";
 import * as sounds from "./sounds.js";
 import * as content from "./content.js";
 
-export const FEATURES = [rerollBonus, heroDie, dicerThemes, keepBetter, passTheTorch, history, refresh, sounds, content];
+export const FEATURES = [rerollBonus, heroDie, dicerThemes, keepBetter, rerollRules, passTheTorch, history, refresh, sounds, content];

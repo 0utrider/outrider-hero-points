@@ -522,6 +522,10 @@
   margin-top: 6px;
   color: var(--color-level-warning, #d98a00);
 }
+.ohp-set-sub .ohp-set-missing a {
+  color: var(--ohp-brand-hover);
+  white-space: nowrap;
+}
 .ohp-set-row + .ohp-set-sub:first-child,
 .ohp-set-panel-head + .ohp-set-sub {
   border-top: 0;
@@ -572,4 +576,32 @@
 }
 .dicer-theme-browser .dicer-segmented button.ohp-tab.active .dicer-count {
   color: rgba(255, 255, 255, 0.75);
+}
+
+/* Reroll rule tags on Hero Point reroll cards (brand violet, tint style; the refund tag is solid) */
+.ohp-rule-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin: 0.25em 0;
+}
+.ohp-rule-tag {
+  --ohp-brand: #7000d6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0 0.45em;
+  border-radius: 3px;
+  font-size: var(--font-size-11, 11px);
+  line-height: 1.6;
+  font-weight: 600;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--ohp-brand) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ohp-brand) 85%, transparent);
+}
+.ohp-rule-tag.is-refund {
+  background: var(--ohp-brand);
+  border-color: #8f00ff;
+  color: #fff;
+  text-shadow: 0 0 2px rgb(0 0 0 / 50%);
 }

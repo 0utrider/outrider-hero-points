@@ -67,7 +67,7 @@
         "Settings": {
           "Enabled": {
             "Name": "Pass the Torch: Enable",
-            "Hint": "Players can give one of their Hero Points to an allied character. Requires a GM to be logged in. Macro: game.modules.get(\"outrider-hero-points\").api.passTheTorch()"
+            "Hint": "Players can give one of their Hero Points to an allied character. Requires a GM to be logged in. The Pass the Torch macro in Outrider's Mods / Hero Points does the same."
           },
           "HudButton": {
             "Name": "Pass the Torch: Token HUD Button",
@@ -76,7 +76,7 @@
         },
         "Title": "Pass the Torch",
         "DialogTitle": "Pass the Torch",
-        "DialogText": "{name} has {value} Hero Point(s). Choose an ally to receive one.",
+        "DialogText": "{name} (Hero Points: {value}). Choose an ally to receive one.",
         "Recipient": "Recipient",
         "Full": "[full]",
         "Give": "Pass the Torch",
@@ -96,7 +96,7 @@
         "Settings": {
           "Enabled": {
             "Name": "Hero Point Log: Enable",
-            "Hint": "Keep a log of Hero Point rerolls, Pass the Torch and refreshes. Written while a GM is connected."
+            "Hint": "Keep a log of Hero Point rerolls, refunds, Pass the Torch and refreshes. Written while a GM is connected."
           },
           "Max": {
             "Name": "Hero Point Log: Entries kept",
@@ -116,9 +116,41 @@
           }
         }
       },
+      "RerollRules": {
+        "Rule": {
+          "Standard": "Standard",
+          "Galactic": "Galactic",
+          "Keeley": "Keeley's"
+        },
+        "Refunded": {
+          "doubles": "Doubles! {name} gets the Hero Point back.",
+          "badLuck": "Bad luck. {name} gets the Hero Point back."
+        },
+        "Tag": {
+          "galactic": "Galactic",
+          "keeley": "Keeley's",
+          "doubles": "Doubles",
+          "badLuck": "Bad Luck",
+          "keepBetter": "Keep Better"
+        },
+        "TagHint": {
+          "galactic": "Galactic: a d20 under 10 counts as 10.",
+          "keeley": "Keeley's: the d20 is 1d10 + 10.",
+          "doubles": "Doubles refund: rolling the same number as before gives the Hero Point back.",
+          "badLuck": "Bad-luck refund: a reroll that still fails, or does worse, gives the Hero Point back.",
+          "keepBetter": "Keep the Better: the higher of the two rolls counts."
+        },
+        "TagRefunded": "This rule gave the Hero Point back.",
+        "Settings": {
+          "Rule": { "Name": "Reroll rules: Rule", "Hint": "Rule" },
+          "Doubles": { "Name": "Reroll rules: Doubles refund", "Hint": "Refund" },
+          "BadLuckRefund": { "Name": "Reroll rules: Bad-luck refund", "Hint": "Refund" }
+        }
+      },
       "DicerThemes": {
         "Tab": "Hero Points",
         "NoDicer": "Dicer is not active in this world.",
+        "Imported": "Hero Die themes imported: {count}. Pick one in the Hero Points settings to use it.",
         "Settings": {
           "Enabled": {
             "Name": "Hero Die Dicer theme: Enable",
@@ -127,6 +159,14 @@
           "Theme": {
             "Name": "Hero Die Dicer theme: Theme",
             "Hint": "Theme"
+          },
+          "Dicey": {
+            "Name": "Hero Die Dicer theme: Holiday Hero Die",
+            "Hint": "Holiday Hero Die"
+          },
+          "Snapshot": {
+            "Name": "Hero Die Dicer theme: Snapshot",
+            "Hint": "The chosen custom theme, copied so every player draws it."
           }
         },
         "Tag": "Hero Points"
@@ -149,13 +189,13 @@
       "Menu": {
         "Name": "Hero Points",
         "Label": "Open Hero Points Settings",
-        "Hint": "Reroll bonus, Hero Die look, Keep the Better and Pass the Torch."
+        "Hint": "Reroll bonus, Hero Die look, reroll rules and Pass the Torch."
       },
       "Search": "Search settings",
       "Tab": {
         "bonus": "Reroll Bonus",
         "appearance": "Appearance",
-        "keep": "Keep the Better",
+        "keep": "Reroll Rules",
         "torch": "Pass the Torch",
         "log": "Hero Point Log",
         "sounds": "Sounds"
@@ -223,6 +263,24 @@
             "Hint": "Rolls your Reroll Bonus die on this screen only, with the look as set below (saved or not), using Dicer or Dice So Nice, whichever is turned on. Nothing is posted or sent. Greyed out when neither is on, or when the bonus has no die (a flat +1, +2, +3)."
           }
         },
+        "rerollRules": {
+          "rule": {
+            "Name": "Reroll rule",
+            "Lines": {
+              "standard": "the reroll is a plain d20.",
+              "galactic": "a d20 result under 10 counts as 10, so a reroll never lands low and a natural 1 is no longer a natural 1 (a Starfinder 2e variant).",
+              "keeley": "the d20 is replaced by 1d10 + 10, so a reroll lands between 11 and 20."
+            }
+          },
+          "doubles": {
+            "Name": "Doubles refund",
+            "Hint": "Rolling the same natural number on the reroll as the original gives the Hero Point back. Not used with Keeley's."
+          },
+          "badLuckRefund": {
+            "Name": "Bad-luck refund",
+            "Hint": "A reroll that is still a failure or critical failure, or a worse degree of success than the original, gives the Hero Point back. Needs a DC to judge by."
+          }
+        },
         "keepBetter": {
           "enabled": {
             "Name": "Keep the better total",
@@ -232,7 +290,7 @@
         "passTheTorch": {
           "enabled": {
             "Name": "Pass the Torch",
-            "Hint": "Players can give one of their Hero Points to an allied character. Needs a GM logged in. Macro: game.modules.get(\"outrider-hero-points\").api.passTheTorch()"
+            "Hint": "Players can give one of their Hero Points to an allied character. Needs a GM logged in. The Pass the Torch macro in Outrider's Mods / Hero Points does the same."
           },
           "hudButton": {
             "Name": "Token HUD button",
@@ -242,7 +300,7 @@
         "history": {
           "enabled": {
             "Name": "Keep the log",
-            "Hint": "Log Hero Point rerolls, Pass the Torch and refreshes. Everyone can read it; it fills while a GM is connected."
+            "Hint": "Log Hero Point rerolls, refunds, Pass the Torch and refreshes. Everyone can read it; it fills while a GM is connected."
           },
           "max": {
             "Name": "Entries kept",
@@ -254,13 +312,17 @@
           }
         },
         "dicerThemes": {
+          "dicey": {
+            "Name": "Holiday Hero Die",
+            "Hint": "While a holiday is in season, the Hero Die wears Dicey's holiday look instead of the theme above, on each player's own screen, as Dicey's holiday dice do. On by default when Dicer and Dicey are enabled."
+          },
           "enabled": {
             "Name": "Use Dicer",
             "Hint": "Give the bonus die one of the Dicer themes below. On by default when Dicer is enabled in the world."
           },
           "theme": {
             "Name": "Theme",
-            "Hint": "Which Hero Points theme the bonus die wears. To make a look of your own, open the theme browser below, duplicate one of them on the Hero Points tab and edit the copy in Dicer."
+            "Hint": "Which theme the bonus die wears. For a look of your own, open the theme browser below, duplicate one on the Hero Points tab and edit the copy, then pick it here. Your copies are listed after the built-in ones, and an imported copy has to be picked again. Players see the theme you pick without owning it."
           },
           "open": {
             "Name": "Browse the themes",
@@ -286,16 +348,23 @@
       "OpenLogHint": "Open the Hero Point log",
       "Open": "Open",
       "OpenDicer": "Open Dicer themes",
+      "GetIt": "Get it",
       "Heading": {
+        "dicey": {
+          "Name": "Dicey",
+          "Hint": "Dicey adds holiday dice to Dicer. When it is on, the Hero Die wears the holiday look while a holiday is in season.",
+          "Missing": "Dicey is not installed, or not enabled in this world.",
+          "NeedsDicer": "Dicey needs Dicer. Install and enable Dicer first."
+        },
         "dicer": {
           "Name": "Dicer",
           "Hint": "Draws the Hero Die with one of the Hero Points themes in Dicer.",
-          "Missing": "Dicer is not installed, or not enabled in this world. Install it from the Foundry package list and enable it to use these."
+          "Missing": "Dicer is not installed, or not enabled in this world. Install it and enable it to use these."
         },
         "dsn": {
           "Name": "Dice So Nice",
           "Hint": "Draws the Hero Die with a polished metal look (or your own colors) in Dice So Nice. Not available while Dicer is enabled.",
-          "Missing": "Dice So Nice is not installed, or not enabled in this world. Install it from the Foundry package list and enable it to use these.",
+          "Missing": "Dice So Nice is not installed, or not enabled in this world. Install it and enable it to use these.",
           "BlockedByDicer": "DSN cannot be enabled in worlds with Dicer enabled."
         }
       },
@@ -311,7 +380,12 @@
         "all": "All",
         "reroll": "Rerolls",
         "torch": "Torch",
-        "refresh": "Refresh"
+        "refresh": "Refresh",
+        "refund": "Refunds"
+      },
+      "Refund": {
+        "Doubles": "{actor} rolled doubles and got the Hero Point back.",
+        "BadLuck": "{actor} had bad luck and got the Hero Point back."
       },
       "Reroll": {
         "Text": "{actor} spent a Hero Point.",

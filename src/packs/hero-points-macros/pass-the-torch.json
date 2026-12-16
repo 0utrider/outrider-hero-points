@@ -1,0 +1,15 @@
+{
+  "_id": "ohpMacTorch00001",
+  "name": "Pass the Torch",
+  "type": "script",
+  "img": "modules/outrider-hero-points/assets/outrider-hero-points.webp",
+  "scope": "global",
+  "command": "// Gives one of your Hero Points to an allied character (a GM must be logged in).\n// Part of Outrider's Outpost - 0utrider.github.io/outpost\nconst api = game.modules.get(\"outrider-hero-points\")?.api;\nif (!api?.passTheTorch) ui.notifications.warn(\"Outrider's Hero Points is not active in this world, or Pass the Torch is off.\");\nelse api.passTheTorch();\n",
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!macros!ohpMacTorch00001"
+}

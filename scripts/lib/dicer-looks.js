@@ -63,3 +63,16 @@ export function lookForDie(look, die) {
   if (die?.faces === 4) copy.numbers = { ...copy.numbers, size: 1.35 };
   return copy;
 }
+
+const hex = (c) => (typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c) ? c : null);
+
+/**
+ * A chat badge tint for any Dicer appearance (a custom theme): the body color, or, when that is too
+ * pale to read on a light chat card, the number color, the second body color or gold.
+ */
+export function tintFromAppearance(appearance) {
+  const body = hex(appearance?.body?.color) ?? "#d4af37";
+  const n = parseInt(body.slice(1), 16);
+  const luma = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return luma > 0.85 ? hex(appearance?.numbers?.color) ?? hex(appearance?.body?.color2) ?? "#d4af37" : body;
+}

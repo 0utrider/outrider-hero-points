@@ -8,6 +8,7 @@ const TYPES = {
   reroll: { icon: "fa-solid fa-circle-h" },
   torch: { icon: "fa-solid fa-fire-flame-curved" },
   refresh: { icon: "fa-solid fa-sun" },
+  refund: { icon: "fa-solid fa-rotate-left" },
 };
 const FILTERS = ["all", ...Object.keys(TYPES)];
 
@@ -22,6 +23,8 @@ function describe(e) {
     }
     case "torch":
       return T("Torch.Text", { giver: b(e.actor), recipient: b(e.recipient) });
+    case "refund":
+      return T(`Refund.${e.reason === "doubles" ? "Doubles" : "BadLuck"}`, { actor: b(e.actor) });
     case "refresh":
       return T(`Refresh.${{ add: "Add", reset: "Reset" }[e.mode ?? (e.add ? "add" : "min")] ?? "Min"}${e.count === 1 ? "One" : "Many"}`, { count: b(e.count), to: b(e.to) });
   }
