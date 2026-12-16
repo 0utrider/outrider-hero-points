@@ -200,7 +200,10 @@
         "log": "Hero Point Log",
         "sounds": "Sounds"
       },
-      "ResetField": "Reset this setting",
+      "ResetField": "Reset to default: {value}",
+      "On": "On",
+      "Off": "Off",
+      "Empty": "empty",
       "ResetAll": "Reset Defaults",
       "ResetAllHint": "Put every field back to its default. Nothing is stored until you save.",
       "Save": "Save",
@@ -212,7 +215,8 @@
         "Level": "Level",
         "Bonus": "Bonus",
         "Add": "Add tier",
-        "Remove": "Remove tier"
+        "Remove": "Remove tier",
+        "Default": "level {level}: {bonus}"
       },
       "Field": {
         "rerollBonus": {

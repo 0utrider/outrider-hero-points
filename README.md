@@ -47,6 +47,15 @@ game.modules.get("outrider-hero-points").api.passTheTorch();        // selected 
 game.modules.get("outrider-hero-points").api.passTheTorch(actor);   // explicit giver
 ```
 
+### Hooks
+
+For other modules. Both are called with `Hooks.call` on each client, and a handler changes the `context` object it gets. Handlers must be synchronous.
+
+| Hook | When | `context` |
+|------|------|-----------|
+| `outrider-hero-points.sound` | Just before a sound plays (not for the settings preview, and not with Sounds off). Set `play = false` to silence it, or change `src` or `volume`. | `name` (`spend`, `fanfare`, `awe`, `torch`), `src`, `volume`, `play`, `message` (null for `spend`), `roll` (the new roll for `spend`, else null) |
+| `outrider-hero-points.heroLook` | When the Hero Die is built, with Dicer and Dicey's holiday option on. Set `look` to a full Dicer appearance (and `tint` to a CSS color) to replace the theme. | `look`, `tint`, `user` |
+
 ## System coupling
 
 SF2e currently shares PF2e's codebase and API (`game.pf2e`, `pf2e.*` hooks, resource slugs), so one module serves both.

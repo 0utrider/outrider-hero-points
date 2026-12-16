@@ -2,7 +2,7 @@
   "id": "outrider-hero-points",
   "title": "Outrider's Hero Points",
   "description": "Configurable Hero Point enhancements for Pathfinder 2e and Starfinder 2e: reroll bonus (flat, dice, or level-scaled), a themed Hero Die (Dicer or Dice So Nice), keep-the-better rerolls, reroll variants and refunds, Pass the Torch, a Hero Point log, a GM refresh and chimes.",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "authors": [
     {
       "name": "David Outrider"

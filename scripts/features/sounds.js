@@ -9,6 +9,11 @@ import { featureSettings } from "../settings.js";
  *   torch    a Hero Point is passed
  * Files are in assets/sounds, made by tools/make-sounds.py. They go through Foundry's interface volume
  * (core audio), so this works the same with Dicer, Dice So Nice or neither.
+ *
+ * Another module can change or silence any of them through the hook `outrider-hero-points.sound`, called on
+ * each client just before a sound plays, with `context = { name, src, volume, play, message, roll }`. A
+ * handler may replace `src` or `volume`, or set `play` to false. It must be synchronous. `message` is the
+ * chat message (null for spend), `roll` is the new roll (spend only). The settings preview does not call it.
  */
 export const id = "sounds";
 
@@ -30,32 +35,40 @@ export function ready() {
 }
 
 /**
- * Plays one of the sounds on this client. `force` ignores the switch (the settings window's preview).
+ * Plays one of the sounds on this client. `force` is the settings window's preview: it ignores the switch
+ * and skips the hook.
  * Returns a promise of the playing Sound (so the preview can stop it), or undefined when nothing plays.
  */
-export function play(name, { force = false, volume } = {}) {
+export function play(name, { force = false, volume, message = null, roll = null } = {}) {
   if (!SOUNDS.includes(name) || (!force && !settings.get("enabled"))) return;
   const level = Number(volume ?? settings.get("volume"));
-  return foundry.audio.AudioHelper.play(
-    { src: `modules/${MODULE_ID}/assets/sounds/hero-${name}.ogg`, volume: Number.isFinite(level) ? level : 0.5, loop: false },
-    false,
-  );
+  const context = {
+    name,
+    src: `modules/${MODULE_ID}/assets/sounds/hero-${name}.ogg`,
+    volume: Number.isFinite(level) ? level : 0.5,
+    play: true,
+    message,
+    roll,
+  };
+  if (!force) Hooks.call(`${MODULE_ID}.sound`, context);
+  if (!context.play) return;
+  return foundry.audio.AudioHelper.play({ src: context.src, volume: context.volume, loop: false }, false);
 }
 
 // @system-coupling: same hook and arguments as the Reroll Bonus feature (PF2e 8.5.1 / SF2e 1.5.1).
 function onPreReroll(_oldRoll, newRoll, resource) {
   if (resource?.slug !== HERO_POINT_SLUG) return;
   newRoll.options[MARKER] = true; // rides on the message, so every client knows it was a Hero Point reroll
-  play("spend");
+  play("spend", { roll: newRoll });
 }
 
 async function onCreateMessage(message) {
   const flags = message.flags?.[MODULE_ID];
-  if (flags?.refresh) return play("awe");
-  if (flags?.passTheTorch) return play("torch");
+  if (flags?.refresh) return play("awe", { message });
+  if (flags?.passTheTorch) return play("torch", { message });
   if (!message.rolls?.some((r) => r.options?.[MARKER])) return;
   // Dice So Nice (and Dicer) keep the result back until the dice stop; the fanfare waits with it.
   const wait = game.dice3d?.waitFor3DAnimationByMessageID?.(message.id);
   if (wait) await Promise.race([Promise.resolve(wait).catch(() => {}), new Promise((resolve) => setTimeout(resolve, WAIT_MS))]);
-  play("fanfare");
+  play("fanfare", { message });
 }

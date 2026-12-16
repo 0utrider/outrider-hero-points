@@ -161,6 +161,15 @@ const options = (choices, selected) =>
     .map(([v, l]) => `<option value="${esc(v)}"${v === selected ? " selected" : ""}>${esc(l)}</option>`)
     .join("");
 
+/** A field's default in words, for its reset button. */
+const defaultText = (f) => {
+  const value = defaultOf(f);
+  if (f.type === "switch") return T(value ? "On" : "Off");
+  if (f.type === "select") return f.choices()[String(value)] ?? String(value);
+  if (f.type === "tiers") return cleanTiers(value).map((t) => T("Tiers.Default", { level: t.level, bonus: TIER_BONUS_CHOICES[t.bonus] })).join(", ");
+  return String(value) || T("Empty");
+};
+
 const tierRow = (tier) => `
   <div class="${CSS}-set-tier">
     <input type="number" data-part="level" min="0" max="30" step="1" value="${tier.level}" aria-label="${esc(T("Tiers.Level"))}">
@@ -216,12 +225,13 @@ export class SettingsWindow extends ApplicationV2 {
     const label = esc(game.i18n.localize(`${name}.Name`));
     const hint = f.hintHtml ? f.hintHtml() : `<p>${esc(game.i18n.localize(`${name}.Hint`))}</p>`;
     const text = `<div class="${CSS}-set-text"><strong>${label}</strong>${hint}</div>`;
+    const resetText = (reset) => (reset ? esc(T("ResetField", { value: game.i18n.localize(defaultText(f)) })) : "");
     const wrap = (inner, reset = true) => `
       <div class="${CSS}-set-row" data-row="${f.key}">
         ${text}
         <div class="${CSS}-set-controls">
           ${inner}
-          ${reset ? `<button type="button" class="${CSS}-set-reset-field" data-action="reset" data-key="${f.key}" data-tooltip="${esc(T("ResetField"))}" aria-label="${esc(T("ResetField"))}"><i class="fa-solid fa-rotate-left"></i></button>` : ""}
+          ${reset ? `<button type="button" class="${CSS}-set-reset-field" data-action="reset" data-key="${f.key}" data-tooltip="${resetText(reset)}" aria-label="${resetText(reset)}"><i class="fa-solid fa-rotate-left"></i></button>` : ""}
         </div>
       </div>`;
     if (f.type === "button") {
