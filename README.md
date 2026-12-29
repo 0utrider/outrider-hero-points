@@ -7,18 +7,18 @@
 
 </div>
 
-Hero Point enhancements for **Pathfinder 2e** and **Starfinder 2e** on Foundry VTT (v13 to v14). SF2e shares PF2e's API (`game.pf2e`, `pf2e.*` hooks), so one codebase serves both. Each feature is independently toggled in the Hero Points settings window.
+Hero Point enhancements for **Pathfinder 2e** and **Starfinder 2e** on Foundry VTT v14. SF2e shares PF2e's API (`game.pf2e`, `pf2e.*` hooks), so one codebase serves both. Each feature is switched on or off by itself.
 
 ## Features
 
-All settings live in one window: **Configure Settings → Outrider's Hero Points → Open Hero Points Settings** (GM only). It has a tab for each feature, search, a reset on every field and Reset Defaults. Nothing is stored until Save. The Appearance tab has a Test roll button that plays the die on your screen only.
+The settings (GM only) are in the panel of [Outrider's Outpost](https://github.com/0utrider/outpost), the one settings window for every Outrider module: **Configure Settings → Outrider's Hero Points → Open Settings Panel**, or the **Hero Points Settings** macro. Install Outpost to change them. Without it the module keeps working on the settings it has, and shows where to get it. The Appearance page has a Test roll button that plays the die on your screen only.
 
 | Feature | Default | What it does |
 |---|---|---|
 | Reroll Bonus | off, `+1d4` when on | Adds `+1`/`+2`/`+3` or a die (`+1d2`…`+5d2`, `+1d4`…`+3d4`, `+1d6`…`+1d20`) to Hero Point rerolls. Off for new installs since 1.5.0; worlds that already used the module keep it on. |
 | Reroll Bonus: Scale by Level | off | Bonus comes from GM-editable level tiers instead (default 1d4 @ 1, 1d6 @ 7, 1d8 @ 13). Tiers can scale down, and `+0` is allowed. |
 | Hero Die | on, gold | Gives the bonus die a polished-metal Dice So Nice look: gold with white numbers, chrome silver with blue numbers, or a plain custom die (white die, white numbers, black outline by default; all three colors adjustable). Tints the chat badge to match. Needs Dice So Nice for the 3D dice. With Dicer on, used while the Dicer themes are off. |
-| Hero Die: Dicer themes | on with Dicer | With Dicer active, the Hero Die wears a Dicer theme: Polished Gold and Chrome Silver (matching the Dice So Nice looks) or one of the new skins (Amethyst, Obsidian, Starlight, Verdigris, Rose Gold). They also show on a Hero Points tab in Dicer's theme browser, and the settings window has a button that opens it there. To make your own (Dicer 1.5.23 or newer), duplicate one in Dicer, edit the copy, then pick it under Theme. Players see it without owning it, and it stays a Hero Points theme through Dicer's export and import (pick it again after an import). Turn the Dicer themes off to use the Dice So Nice look instead (Dicer 2). |
+| Hero Die: Dicer themes | on with Dicer | With Dicer active, the Hero Die wears a Dicer theme: Polished Gold and Chrome Silver (matching the Dice So Nice looks) or one of the new skins (Amethyst, Obsidian, Starlight, Verdigris, Rose Gold). They also show on a Hero Points tab in Dicer's theme browser, and the Appearance page has a button that opens it there. To make your own (Dicer 1.5.23 or newer), duplicate one in Dicer, edit the copy, then pick it under Theme. Players see it without owning it, and it stays a Hero Points theme through Dicer's export and import (pick it again after an import). Turn the Dicer themes off to use the Dice So Nice look instead (Dicer 2). |
 | Holiday Hero Die | on with Dicer and Dicey | While a holiday is in season, the Hero Die can wear [Dicey](https://github.com/0utrider/dicey)'s holiday look in place of the theme. Needs Dicey 1.2.0 or newer, and Dicer. |
 | Keep the Better | off | Hero Point rerolls keep the higher total instead of always the new roll. |
 | Reroll Rules: Rule | Standard | Galactic (a d20 result under 10 counts as 10) or Keeley's (the d20 is replaced by 1d10 + 10). |
@@ -27,7 +27,7 @@ All settings live in one window: **Configure Settings → Outrider's Hero Points
 | Pass the Torch | off | A player gives one Hero Point to an allied character (Token HUD button or macro). Runs on the GM's client, announced in chat. Needs a GM online. |
 | Hero Point Log | on, 100 entries | A log of Hero Point rerolls, refunds, Pass the Torch and refreshes that every player can open. Written while a GM is connected. |
 | Hero Point Refresh | GM macro | Sets Hero Points for the Party or all PCs at the start of a session: bring everyone up to N (Minimum), give N more (Add) or set exactly N (Reset). Only characters allied with the party. |
-| Sounds | on, 50% | A short set of chimes: a ping when a point is spent, a fanfare when the reroll lands, a swell on a GM refresh and a soft pair of notes for Pass the Torch. Volume and a preview button are in the settings window. |
+| Sounds | on, 50% | A short set of chimes: a ping when a point is spent, a fanfare when the reroll lands, a swell on a GM refresh and a soft pair of notes for Pass the Torch. Volume and a preview button are on the Sounds page. |
 
 A Hero Point reroll card carries a small tag for each reroll rule in force (and for Keep the Better). The rule that gave the point back is drawn solid.
 
@@ -40,6 +40,7 @@ The module adds a Macros compendium and copies it into **Outrider's Mods / Hero 
 ```js
 game.modules.get("outrider-hero-points").api.openHistory();   // the log
 game.modules.get("outrider-hero-points").api.refresh();       // GM: ask, then refresh
+game.modules.get("outrider-hero-points").api.openSettings();  // GM: the settings
 ```
 
 ```js
@@ -71,14 +72,15 @@ grep -rn "@system-coupling" scripts/
 scripts/
   main.js              # boot: runs init/ready for every registered feature
   constants.js         # MODULE_ID, SUPPORTED_SYSTEMS, HOOK_PREFIX, slugs
-  settings.js          # featureSettings(): namespaced "<feature>.<key>" settings (shown in the settings window)
+  settings.js          # featureSettings(): namespaced "<feature>.<key>" settings
+  settings-declaration.js # the settings pages, as data for the Outpost Panel
   lib/
+    outpost-bridge.js  # connects the module to Outrider's Outpost (shared file, copied as is)
     bonus.js           # bonus choices, term builder, bonus-die marker
     reroll-context.js  # wraps Check.rerollFromMessage so preReroll handlers know the actor
     socket.js          # GM relay (module socket, no socketlib dependency)
   apps/
     history-window.js  # the log window
-    settings-window.js # the settings window (ApplicationV2, DOM built in _renderHTML)
   features/
     index.js           # FEATURES registry, add new features here (order matters)
     reroll-bonus.js
@@ -99,7 +101,7 @@ tools/make-sounds.py   # synthesises the sounds (needs ffmpeg)
 
 ## Adding a feature
 1. Create `scripts/features/<name>.js` exporting `id`, `init()`, and optionally `ready()`. Anything needing GM authority: `registerGMHandler()` in `init()`, `executeAsGM()` at runtime.
-2. Use `featureSettings(id, "<I18nKey>")` for settings; strings go under `OHP.Features.<I18nKey>`.
+2. Use `featureSettings(id, "<I18nKey>")` for settings; strings go under `OHP.Features.<I18nKey>`. To show a setting, add it to `settings-declaration.js`, with its texts under `OHP.Window.Field`.
 3. Import it and append it to `FEATURES` in `features/index.js`.
 
 ## Install

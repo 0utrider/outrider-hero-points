@@ -2,7 +2,11 @@ import { MODULE_ID, SUPPORTED_SYSTEMS } from "./constants.js";
 import { FEATURES } from "./features/index.js";
 import { installRerollContext } from "./lib/reroll-context.js";
 import { initSocket } from "./lib/socket.js";
-import { SettingsWindow } from "./apps/settings-window.js";
+import { connectOutpost } from "./lib/outpost-bridge.js";
+import { declaration } from "./settings-declaration.js";
+
+// At the top level: it adds its own `init` listener. "settings" is the key of the settings window this module had before.
+const openSettings = connectOutpost({ declaration, packageId: MODULE_ID, name: "Hero Points", icon: "ohp-menu-icon", gmOnly: true, menuKey: "settings" });
 
 const log = (...args) => console.log(`${MODULE_ID} |`, ...args);
 
@@ -23,16 +27,8 @@ Hooks.once("init", () => {
     return;
   }
   // Public API for macros: game.modules.get("outrider-hero-points").api
-  game.modules.get(MODULE_ID).api = {};
+  game.modules.get(MODULE_ID).api = { openSettings };
   runPhase("init");
-  game.settings.registerMenu(MODULE_ID, "settings", {
-    name: "OHP.Window.Menu.Name",
-    label: "OHP.Window.Menu.Label",
-    hint: "OHP.Window.Menu.Hint",
-    icon: "fa-solid fa-circle-h",
-    type: SettingsWindow,
-    restricted: true,
-  });
   log(`initialized ${FEATURES.length} feature(s): ${FEATURES.map((f) => f.id).join(", ")}`);
 });
 

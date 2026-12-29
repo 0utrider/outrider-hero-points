@@ -2,14 +2,14 @@
   "id": "outrider-hero-points",
   "title": "Outrider's Hero Points",
   "description": "Configurable Hero Point enhancements for Pathfinder 2e and Starfinder 2e: reroll bonus (flat, dice, or level-scaled), a themed Hero Die (Dicer or Dice So Nice), keep-the-better rerolls, reroll variants and refunds, Pass the Torch, a Hero Point log, a GM refresh and chimes.",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "authors": [
     {
       "name": "David Outrider"
     }
   ],
   "compatibility": {
-    "minimum": "13",
+    "minimum": "14",
     "verified": "14"
   },
   "relationships": {
@@ -30,6 +30,12 @@
       }
     ],
     "recommends": [
+      {
+        "id": "outrider-outpost",
+        "type": "module",
+        "manifest": "https://github.com/0utrider/outpost/releases/latest/download/module.json",
+        "reason": "The settings panel: Hero Points settings are changed there"
+      },
       {
         "id": "dice-so-nice",
         "type": "module",

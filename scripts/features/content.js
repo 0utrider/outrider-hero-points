@@ -12,7 +12,7 @@ export const id = "content";
 const settings = featureSettings(id, "Content");
 
 // Fixed 16-character id, unique to this module and type (see the branding doc's folder table).
-const FOLDER = { id: "ohpModsMacroFldr", name: "Hero Points" };
+export const MACRO_FOLDER = { id: "ohpModsMacroFldr", name: "Hero Points" };
 
 export function init() {
   settings.register("syncedVersion", { type: String, default: "" });
@@ -22,10 +22,10 @@ export async function ready() {
   if (!supported() || !game.users.activeGM?.isSelf) return;
   const version = game.modules.get(MODULE_ID).version;
   const updated = settings.get("syncedVersion") !== version;
-  if (!updated && !packsNeedPlacement(MODULE_ID) && !macrosNeedSync(MODULE_ID, { folder: FOLDER })) return;
+  if (!updated && !packsNeedPlacement(MODULE_ID) && !macrosNeedSync(MODULE_ID, { folder: MACRO_FOLDER })) return;
   try {
     await syncModulePacks(MODULE_ID, { folderNames: [] });
-    await syncModuleMacros(MODULE_ID, { folder: FOLDER });
+    await syncModuleMacros(MODULE_ID, { folder: MACRO_FOLDER });
     await settings.set("syncedVersion", version);
   } catch (err) {
     console.warn(`${MODULE_ID} | World content sync failed`, err);

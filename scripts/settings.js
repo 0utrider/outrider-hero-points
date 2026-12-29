@@ -3,7 +3,7 @@ import { MODULE_ID, I18N } from "./constants.js";
 /**
  * Feature-scoped settings helper. Keys are namespaced `<featureId>.<key>` and
  * i18n resolves to OHP.Features.<Feature>.Settings.<Key>.{Name,Hint,Label}.
- * Settings are hidden from Foundry's list; the settings window shows them all.
+ * Settings are hidden from Foundry's list; the Outpost Panel shows them (settings-declaration.js).
  */
 export function featureSettings(featureId, i18nKey) {
   const fullKey = (key) => `${featureId}.${key}`;
@@ -15,16 +15,7 @@ export function featureSettings(featureId, i18nKey) {
         name: `${i18n(key)}.Name`,
         hint: `${i18n(key)}.Hint`,
         scope: "world",
-        config: false, // every setting is edited in the module's own window (apps/settings-window.js)
-        ...data,
-      });
-    },
-    registerMenu(key, data) {
-      game.settings.registerMenu(MODULE_ID, fullKey(key), {
-        name: `${i18n(key)}.Name`,
-        label: `${i18n(key)}.Label`,
-        hint: `${i18n(key)}.Hint`,
-        restricted: true,
+        config: false, // edited in the Outpost Panel (settings-declaration.js)
         ...data,
       });
     },

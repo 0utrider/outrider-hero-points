@@ -185,13 +185,6 @@
       }
     },
     "Window": {
-      "Title": "Outrider's Hero Points",
-      "Menu": {
-        "Name": "Hero Points",
-        "Label": "Open Hero Points Settings",
-        "Hint": "Reroll bonus, Hero Die look, reroll rules and Pass the Torch."
-      },
-      "Search": "Search settings",
       "Tab": {
         "bonus": "Reroll Bonus",
         "appearance": "Appearance",
@@ -200,16 +193,6 @@
         "log": "Hero Point Log",
         "sounds": "Sounds"
       },
-      "ResetField": "Reset to default: {value}",
-      "On": "On",
-      "Off": "Off",
-      "Empty": "empty",
-      "ResetAll": "Reset Defaults",
-      "ResetAllHint": "Put every field back to its default. Nothing is stored until you save.",
-      "Save": "Save",
-      "Saved": "Hero Points settings saved.",
-      "Outpost": "Outrider's Outpost",
-      "OutpostHint": "Open the Outrider's Outpost page",
       "TestRoll": "Test roll",
       "Tiers": {
         "Level": "Level",
@@ -352,7 +335,6 @@
       "OpenLogHint": "Open the Hero Point log",
       "Open": "Open",
       "OpenDicer": "Open Dicer themes",
-      "GetIt": "Get it",
       "Heading": {
         "dicey": {
           "Name": "Dicey",
