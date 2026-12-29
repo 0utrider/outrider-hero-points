@@ -244,7 +244,7 @@
         "heroDie": {
           "enabled": {
             "Name": "Use Dice So Nice",
-            "Hint": "Give the bonus die the look below in Dice So Nice. Only dice bonuses, not flat +1, +2, +3. On by default when Dicer is not enabled in the world; if Dicer is on, it draws the die instead."
+            "Hint": "Give the bonus die the look below in Dice So Nice. Only dice bonuses, not flat +1, +2, +3. While Use Dicer is on, the Dicer theme is worn instead."
           },
           "color": {
             "Name": "Color",
@@ -264,7 +264,7 @@
           },
           "test": {
             "Name": "Test roll",
-            "Hint": "Rolls your Reroll Bonus die on this screen only, with the look as set below (saved or not), using Dicer or Dice So Nice, whichever is turned on. Nothing is posted or sent. Greyed out when neither is on, or when the bonus has no die (a flat +1, +2, +3)."
+            "Hint": "Rolls your Reroll Bonus die on this screen only, with the look as set below (saved or not), using the Dicer theme if Use Dicer is on, else the Dice So Nice look. Nothing is posted or sent. Greyed out when both are off, or when the bonus has no die (a flat +1, +2, +3)."
           }
         },
         "rerollRules": {
@@ -356,9 +356,9 @@
       "Heading": {
         "dicey": {
           "Name": "Dicey",
-          "Hint": "Dicey adds holiday dice to Dicer. When it is on, the Hero Die wears the holiday look while a holiday is in season.",
+          "Hint": "Dicey adds holiday dice, some made for the Hero Die. When Dicey and Dicer are both on, the Hero Die wears the holiday look while a holiday is in season.",
           "Missing": "Dicey is not installed, or not enabled in this world.",
-          "NeedsDicer": "Dicey needs Dicer. Install and enable Dicer first."
+          "NeedsDicer": "The holiday Hero Die needs Dicer. Install and enable Dicer first."
         },
         "dicer": {
           "Name": "Dicer",
@@ -367,9 +367,9 @@
         },
         "dsn": {
           "Name": "Dice So Nice",
-          "Hint": "Draws the Hero Die with a polished metal look (or your own colors) in Dice So Nice. Not available while Dicer is enabled.",
+          "Hint": "Draws the Hero Die with a polished metal look (or your own colors) in Dice So Nice. Used while Use Dicer is off.",
           "Missing": "Dice So Nice is not installed, or not enabled in this world. Install it and enable it to use these.",
-          "BlockedByDicer": "DSN cannot be enabled in worlds with Dicer enabled."
+          "BlockedByDicer": "Dicer 1 runs without Dice So Nice. Update to Dicer 2 to use both."
         }
       },
       "PlaySounds": "Play the sounds",

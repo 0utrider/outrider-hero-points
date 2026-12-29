@@ -10,7 +10,7 @@ import { PRESETS, PRESET_ORDER, tintFromAppearance } from "../lib/dicer-looks.js
  * The copy is a normal Dicer theme tagged `forModule` (kept through export and import), so it shows on our
  * tab and in the Theme choice. The chosen custom theme is copied into the `snapshot` world setting by a GM's
  * client, so every player draws it, whoever owns the theme.
- * With no Dicer this feature does nothing and the Dice So Nice colorsets in hero-die.js are used.
+ * With no Dicer, or with this feature off, the Dice So Nice colorsets in hero-die.js are used.
  */
 export const id = "dicerThemes";
 export const TAB_ID = `${MODULE_ID}.themes`;
@@ -51,6 +51,8 @@ let api = null;
 export const dicerApi = () => (game.modules.get("dicer")?.active ? game.modules.get("dicer").api ?? null : null);
 /** Whether Dicer is enabled. It attaches its API a little after `ready`, so call it through `dicerApi()`. */
 export const dicerActive = () => !!game.modules.get("dicer")?.active;
+/** Dicer 1 took the place of Dice So Nice. Dicer 2 is an add-on for it, so both are on and either can draw the die. */
+export const dicerReplacesDsn = () => dicerActive() && foundry.utils.isNewerVersion("2.0.0", game.modules.get("dicer").version ?? "0");
 /** Dicey (or its dev build, which Dicey's own macros also accept). */
 export const diceyActive = () => ["dicey", "dicey-dev"].some((id) => game.modules.get(id)?.active);
 
@@ -151,7 +153,7 @@ export const heroLook = (override) => heroLooks(override)?.look ?? null;
  * to a full Dicer appearance (and `context.tint` to a CSS color for the chat badge) to replace the theme.
  */
 export function heroLooks(override) {
-  if (!dicerActive() || !settings.get("enabled")) return null;
+  if (!dicerActive() || (!override && !settings.get("enabled"))) return null;
   if (!override && settings.get("dicey") && diceyActive()) {
     const context = { look: null, tint: null, user: game.user };
     Hooks.call(`${MODULE_ID}.heroLook`, context);
@@ -180,8 +182,10 @@ function themeLook(override) {
  */
 export async function openDicerThemes() {
   const menu = game.settings.menus.get("dicer.themeBrowser");
-  if (!dicerActive() || !menu) return ui.notifications.warn(game.i18n.localize("OHP.Features.DicerThemes.NoDicer"));
-  await new menu.type().render();
+  const open = dicerApi()?.openThemes; // Dicer 2
+  if (!dicerActive() || !(open || menu)) return ui.notifications.warn(game.i18n.localize("OHP.Features.DicerThemes.NoDicer"));
+  if (open) open();
+  else await new menu.type().render(true);
   for (let i = 0; i < 20; i++) {
     const tab = document.querySelector(`[data-action="filter"][data-filter="${TAB_ID}"]`);
     if (tab) return tab.click();

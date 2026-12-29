@@ -1,7 +1,7 @@
 import { I18N, HOOK_PREFIX, HERO_POINT_SLUG } from "../constants.js";
 import { featureSettings } from "../settings.js";
 import { findBonusDice } from "../lib/bonus.js";
-import { dicerActive, heroLooks } from "./dicer-themes.js";
+import { dicerReplacesDsn, heroLooks } from "./dicer-themes.js";
 import { lookForDie } from "../lib/dicer-looks.js";
 
 /**
@@ -42,12 +42,12 @@ const CUSTOM_DEFAULTS = { die: "#ffffff", number: "#ffffff", outline: "#000000" 
 // Chat badge tint; the die colors are too pale to read as a tint on light chat cards.
 const BADGE = { gold: "#d4af37", silver: "#9aa0a8" };
 
-/** Dice So Nice itself (Dicer also provides game.dice3d, so that alone does not mean Dice So Nice is installed). */
+/** Dice So Nice itself (Dicer 1 also provides game.dice3d, so that alone does not mean Dice So Nice is installed). */
 export const dsnActive = () => !!game.modules.get("dice-so-nice")?.active;
 
 export function init() {
-  // On by default only when Dicer is not there to draw the die; Dicer has its own switch.
-  settings.register("enabled", { type: Boolean, default: !game.modules.get("dicer")?.active });
+  // Under Dicer 2 this is what the die wears while the Dicer themes are off. Dicer 1 runs without Dice So Nice.
+  settings.register("enabled", { type: Boolean, default: !dicerReplacesDsn() });
   settings.register("color", {
     type: String,
     default: "gold",
@@ -123,8 +123,7 @@ export async function testRoll(formula = "1d4", { choice = currentChoice(), colo
     if (look) die.options.appearance = lookForDie(look, die); // a Dicer look
     else {
       die.options.colorset = name;
-      // Dicer reads any appearance object as a whole look, so only Dice So Nice gets the system hint.
-      if (!dicerActive()) die.options.appearance = { system: "standard" };
+      die.options.appearance = { system: "standard" };
     }
   }
   await dice3d.showForRoll(roll, game.user, false);
@@ -144,13 +143,13 @@ function onPreReroll(_oldRoll, newRoll, resource) {
   const choice = currentChoice();
   const hero = heroLooks(); // a Dicer theme (or a holiday look from Dicey), when Dicer is active and the GM uses them
   const look = hero?.look ?? null;
-  if (!look && (!settings.get("enabled") || dicerActive())) return; // Dice So Nice styling is not used in a world that runs Dicer
+  if (!look && (!settings.get("enabled") || dicerReplacesDsn())) return; // no Dice So Nice next to Dicer 1
   const badgeColor = look ? hero.tint : choice === "custom" ? customBadgeColor() : BADGE[choice];
   for (const die of dice) {
     if (look) die.options.appearance = lookForDie(look, die);
     else {
       die.options.colorset = `${COLORSET_PREFIX}${choice}`;
-      if (!dicerActive()) die.options.appearance = { system: "standard" };
+      die.options.appearance = { system: "standard" };
     }
     die.options.ohpHeroColor = badgeColor;
   }

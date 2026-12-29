@@ -10,11 +10,11 @@ import { BONUS_CHOICES, TIER_BONUS_CHOICES } from "../lib/bonus.js";
 import { MAX_CHOICES } from "../features/history.js";
 import { RULES } from "../features/reroll-rules.js";
 import { VOLUME_CHOICES, play as playSound } from "../features/sounds.js";
-import { CHOICES as DICER_CHOICES, dicerActive, diceyActive, openDicerThemes } from "../features/dicer-themes.js";
+import { CHOICES as DICER_CHOICES, dicerActive, dicerReplacesDsn, diceyActive, openDicerThemes } from "../features/dicer-themes.js";
 import { dsnActive } from "../features/hero-die.js";
 
 const noDicer = () => !dicerActive();
-const noDsn = () => !dsnActive() || dicerActive(); // Dice So Nice cannot be used in a world that runs Dicer, for now
+const noDsn = () => !dsnActive() || dicerReplacesDsn(); // Dice So Nice cannot be used in a world that runs Dicer 1
 const dsnMissing = () => !dsnActive();
 const noDicey = () => noDicer() || !diceyActive();
 /** Where to get a module that is not installed. */
@@ -33,7 +33,7 @@ const RULE_LINKS = {
 const diceFormula = (v, tiers) =>
   (v("rerollBonus.scaling") ? tiers().map((t) => t.bonus) : [v("rerollBonus.bonus")]).find((b) => /^\d+d\d+$/.test(b)) ?? null;
 /** Which module would draw the Hero Die as the form stands: "dicer", "dsn" or null. */
-const drawnBy = (v) => (dicerActive() ? (v("dicerThemes.enabled") ? "dicer" : null) : dsnActive() && v("heroDie.enabled") ? "dsn" : null);
+const drawnBy = (v) => (dicerActive() && v("dicerThemes.enabled") ? "dicer" : !noDsn() && v("heroDie.enabled") ? "dsn" : null);
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -87,13 +87,13 @@ const SECTIONS = [
       { key: "dicerThemes.open", type: "button", action: "openDicer", label: "OpenDicer", icon: "fa-solid fa-dice-d20", disabled: (v) => noDicer() || !v("dicerThemes.enabled") },
       { key: "heading.dicey", type: "heading", missing: noDicey, why: () => (noDicer() ? "NeedsDicer" : "Missing"), link: LINKS.dicey, linkIf: () => !diceyActive() },
       { key: "dicerThemes.dicey", type: "switch", unavailable: noDicey, unused: (v) => noDicey() || !v("dicerThemes.enabled") },
-      { key: "heading.dsn", type: "heading", missing: noDsn, why: () => (dicerActive() ? "BlockedByDicer" : "Missing"), link: LINKS.dsn, linkIf: () => !dsnActive() && !dicerActive() },
-      { key: "heroDie.enabled", type: "switch", unavailable: noDsn },
-      { key: "heroDie.color", type: "select", choices: heroColors, unused: (v) => noDsn() || !v("heroDie.enabled") },
+      { key: "heading.dsn", type: "heading", missing: noDsn, why: () => (dicerReplacesDsn() ? "BlockedByDicer" : "Missing"), link: LINKS.dsn, linkIf: () => !dsnActive() && !dicerReplacesDsn() },
+      { key: "heroDie.enabled", type: "switch", unavailable: noDsn, unused: (v) => noDsn() || drawnBy(v) === "dicer" },
+      { key: "heroDie.color", type: "select", choices: heroColors, unused: (v) => drawnBy(v) !== "dsn" },
       ...["heroDie.customColor", "heroDie.customNumberColor", "heroDie.customOutlineColor"].map((key) => ({
         key,
         type: "color",
-        unused: (v) => noDsn() || !v("heroDie.enabled") || v("heroDie.color") !== "custom",
+        unused: (v) => drawnBy(v) !== "dsn" || v("heroDie.color") !== "custom",
       })),
     ],
   },

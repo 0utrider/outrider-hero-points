@@ -406,7 +406,8 @@
 .ohp-set-tier button { flex: none; width: 26px; height: 26px; min-height: 0; padding: 0; line-height: 1; }
 .ohp-set-controls input[type="text"] { min-width: 160px; }
 .ohp-set-row.is-unused { display: grid; opacity: 0.45; }
-.ohp-set-row.is-unused .ohp-set-controls { pointer-events: none; }
+/* The Dice So Nice rows stay editable while greyed: they are what the die wears once Use Dicer is off. */
+.ohp-set-row.is-unused:not([data-row^="heroDie."]) .ohp-set-controls { pointer-events: none; }
 .ohp-set-footer button.ohp-set-test { --button-border-color: var(--ohp-brand-hover); }
 .ohp-set-root .ohp-set-empty { margin: 8px 0; color: var(--color-text-secondary); font-style: italic; }
 
